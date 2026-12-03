@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const ctx=vm.createContext({console,Date,Intl,TextDecoder,TextEncoder,Blob,Response,DecompressionStream});
+for(const name of ['core.js','library.js','localization.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets',name),'utf8'),ctx);
+const run=s=>vm.runInContext(s,ctx);
+run(`const t=Date.UTC(2025,0,1,12),u=Date.UTC(2025,0,2,12);const entry=(id,title,star)=>['books',id,{title,authors:['Author'],tags:'#Romance',reads:[{status:'DONE',start:t,end:u,star,page_type:'PAGE',total_page:100,read_timer_list:[{read_started_at:t,elapsed_sec:3600}]}]}];const before=normalize([entry('a','First',3),entry('b','Second',4)]);const after=normalize([entry('a','First',5),entry('c','Third',4)]);const delta=compareLibraries(after,before);`);
+assert.equal(run('delta.added[0].id'),'c');assert.equal(run('delta.removed[0].id'),'b');assert.equal(run('delta.changed[0].id'),'a');assert.equal(run('delta.finishes'),0);assert.equal(run('delta.seconds'),0);
+assert.equal(run("almanacRecords(after,{match:x=>x.startsWith('2025')}).length"),2);assert.equal(run("almanacRecords(after,{match:x=>x.startsWith('2026')}).length"),0);
+assert.equal(run("validRules({format:'btp-tag-profile',version:1,rules:[['romance','genre:Romance']]}).get('romance')"),'genre:Romance');assert.throws(()=>run("validRules({format:'btp-tag-profile',version:1,rules:[['romance','bad:rule']]})"));
+assert.equal(run("almanacNote({content_quill:'[{\"insert\":\"A note\"},{\"insert\":{\"image\":\"x\"}}]'})"),'A note');
+assert.equal(run("btpTranslate('Completed reads','es')"),'Lecturas terminadas');assert.equal(run("btpTranslate('222 days','es')"),'222 días');assert.equal(run("btpTranslate('A Book Title','es')"),'A Book Title');
+console.log('PASS: backup comparisons, note extraction, edition selection, correction profile validation, Spanish vocabulary.');
