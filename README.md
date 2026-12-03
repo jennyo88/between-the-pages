@@ -30,6 +30,12 @@ Restores some headline and statistic weight while preserving the readable letter
 
 ## Version 1.1 — Guided experience
 
-A responsive landing page with illustrative (fictional) sample cards, a dedicated local backup import screen, a personalization stage with edition and 20-card selection, and a distraction-free presentation with keyboard, swipe and optional browser fullscreen. Export controls are tucked into Save & explore. Existing calculations, balanced typography, PNG and summary exports remain. The interactive fictional demo, theme selection and new export formats are future releases. PNGs retain the existing 1080 × 3000 tall-card format.
+A responsive landing page with illustrative (fictional) sample cards, a dedicated local backup import screen, a personalization stage with edition and 20-card selection, and a distraction-free presentation with keyboard, swipe and optional browser fullscreen. Export controls are tucked into Save & explore. Existing calculations, balanced typography, PNG and summary exports remain. Theme selection and new export formats are future releases. The current PNG renderer produces 1080 × 1920 story images.
 
 Upgrade an existing deployment by replacing index.html and README.md.
+
+## Version 1.2 — Explore a demo
+
+Visitors can open a fully interactive example without a backup. A deterministic, entirely fictional library contains 84 completions in 2025 and 52 in 2024, plus abandoned reads, sessions, tags, collections, series, notes and goals. The demo uses the same calculation engine as imports, supports all editions and card selection, and labels every card and export as fictional. It never loads online covers. Choose **Create my own Wrapped** to import a real backup; loading the demo over an imported backup requires confirmation. Reloading clears the current data.
+
+To update GitHub Pages, replace `index.html`, `README.md` and `CHANGELOG.md`. No new dependencies.
