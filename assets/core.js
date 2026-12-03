@@ -11,10 +11,39 @@ function normalize(rows){
  if(!Array.isArray(rows)||!rows.length)throw Error('Expected a Bookmory entry array, not a design or statistics JSON file.');
  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x), list=x=>Array.isArray(x)?x:[], num=x=>Number.isFinite(Number(x))?Number(x):0;
  if(rows.some(r=>!Array.isArray(r)||r.length<3||typeof r[0]!=='string'||!object(r[2])))throw Error('Invalid Bookmory entry structure.');
- const books=rows.filter(r=>r[0]==='books').map(r=>{let b=r[2];return {...b,id:String(r[1]),title:typeof b.title==='string'?b.title:'No recorded title',authors:list(b.authors).filter(a=>typeof a==='string'&&a.trim()),author:typeof b.author==='string'?b.author:'Unknown',tags:typeof b.tags==='string'?b.tags:'',collection_keys:list(b.collection_keys),series_memberships:object(b.series_memberships)?b.series_memberships:{},reads:list(b.reads).filter(object).map(x=>({...x,star:num(x.star)>=0&&num(x.star)<=5?num(x.star):0,page:num(x.page),total_page:num(x.total_page),read_timer_list:list(x.read_timer_list).filter(object)}))}});
+ const books=rows.filter(r=>r[0]==='books').map(r=>{let b=r[2];return {...b,id:String(r[1]),title:typeof b.title==='string'?b.title:'No recorded title',authors:list(b.authors).filter(a=>typeof a==='string'&&a.trim()),author:typeof b.author==='string'?b.author:'Unknown',tags:typeof b.tags==='string'?b.tags:'',collection_keys:list(b.collection_keys),series_memberships:object(b.series_memberships)?b.series_memberships:{},reads:list(b.reads).filter(object).map(x=>({...x,star:num(x.star)>=0&&num(x.star)<=5?num(x.star):0,positionKnown:x.page!==null&&x.page!==undefined&&x.page!==''&&Number.isFinite(Number(x.page)),page:num(x.page),total_page:num(x.total_page),read_timer_list:list(x.read_timer_list).filter(object)}))}});
  if(!books.length)throw Error('No book entries found in this backup.');
  const reads=books.flatMap(b=>b.reads.map(r=>({...r,b,sd:day(r.start),ed:day(r.end)}))),sessions=reads.flatMap(r=>r.read_timer_list.filter(s=>day(s.read_started_at)&&num(s.elapsed_sec)>0).map(s=>({...s,elapsed_sec:num(s.elapsed_sec),r,d:day(s.read_started_at),h:hour(s.read_started_at)})));
  const named=store=>new Map(rows.filter(r=>r[0]===store&&typeof r[2].name==='string').map(r=>[String(r[1]),r[2].name]));
  return {books,reads,sessions,rows,collections:named('collections'),series:named('series'),notes:rows.filter(r=>r[0]==='notes').map(r=>r[2]),streak:rows.filter(r=>r[0]==='streak_caches'&&/^\d{4}-\d{2}-\d{2}$/.test(String(r[1]))&&Number.isFinite(Date.parse(String(r[1])))).map(r=>String(r[1])),goals:rows.filter(r=>r[0]==='yearly_goal').map(r=>r[2]),booksById:new Map(books.map(b=>[b.id,b]))};
 }
 async function readBackup(file){if(file.size>150e6)throw Error('File exceeds the 150 MB limit.');if(!file.size)throw Error('This file is empty.');let rows;if(/\.json$/i.test(file.name))rows=JSON.parse(await file.text());else{let buf=await file.arrayBuffer();rows=sqliteRows(await unzipDb(buf));let result=normalize(rows),total=0;result.localCovers=new Map();for(let b of result.books){let name=typeof b.image==='string'?b.image.replace(/^bookmory_data\//,''):'';if(!/^images\/books\/[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(name)||result.localCovers.has(name))continue;try{let data=await unzipDb(buf,name);if(data&&total+data.byteLength<=32e6){result.localCovers.set(name,data);total+=data.byteLength}}catch{}}return result;}return normalize(rows)}
+
+// Analytics categories: explicit, conservative mappings of recorded tags, never inferred from titles.
+// A reading record contributes at most once per family, even with several synonymous/subgenre tags.
+const tagKey=s=>String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const genreFamilies={
+ 'Romance':['romance','darkromance','contemporaryromance','historicalromance','fantasyromance','romantasy','mmromance','paranormalromance','sportsromance','hockeyromance','regencyromance','mafiaromance','forbiddenromance','romcom','chicklit','secondchanceromance','monsterromance','billionaireromance','collegeromance','smalltownromance','eroticromance','mf romance'],
+ 'Fantasy':['fantasy','romantasy','fantasyromance','highfantasy','epicfantasy','urbanfantasy','historicalfantasy','darkfantasy','youngadultfantasy','sciencefictionfantasy','magicalrealism','paranormal','paranormalromance'],
+ 'Horror':['horror','horrorthriller','gothic'],
+ 'Science fiction':['sciencefiction','sciencefictionfantasy','spaceopera','dystopia','postapocalyptic','steampunk'],
+ 'Mystery & thriller':['mystery','thriller','mysterythriller','horrorthriller','suspense','crime','detective'],
+ 'Historical fiction':['historicalfiction','historicalromance','historicalfantasy','alternatehistory'],
+ 'Contemporary':['contemporary','contemporaryromance'],
+ 'Literary fiction':['literaryfiction'],
+ 'Mythology & folklore':['mythology','fairytales','folklore'],
+ 'Adventure':['adventure','action'], 'Comedy & humor':['comedy','humor','satire'],
+ 'Erotica':['erotica','eroticromance'], 'Western':['western','westerns'],
+ 'Biography & memoir':['biography','memoir','biographymemoir','autobiography'], 'History':['history'], 'True crime':['truecrime'], 'Poetry':['poetry'], 'Nonfiction':['nonfiction']
+};
+const genreMap=new Map();for(const [family,aliases] of Object.entries(genreFamilies))for(const a of aliases){let k=tagKey(a);genreMap.set(k,[...(genreMap.get(k)||[]),family]);}
+const genres=b=>[...new Set(tags(b).flatMap(t=>genreMap.get(tagKey(t))||[]))];
+const tropeLabels={'enemiestolovers':'Enemies to lovers','friendstolovers':'Friends to lovers','forcedproximity':'Forced proximity','whychoose':'Why choose','slowburn':'Slow burn','secondchance':'Second chance','secondchanceromance':'Second chance','agegap':'Age gap','fakedating':'Fake dating','marriageofconvenience':'Marriage of convenience','foundfamily':'Found family','forbiddenromance':'Forbidden romance'};
+const tropes=b=>[...new Set(tags(b).map(t=>tropeLabels[tagKey(t)]).filter(Boolean))];
+const displayTag=t=>String(t).replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2');
+
+// Editorial categories and displays. Unknown values are not inferred.
+const readingFormat=v=>{let k=tagKey(v||'');return ['ebook','digital','electronicbook'].includes(k)?'Ebooks':['audiobook','audio'].includes(k)?'Audiobooks':['paperbook','paperback','hardcover','pocketbook','physicalbook','printbook'].includes(k)?'Physical books':'Other / unknown';};
+const daySpan=n=>fmt(n)+' '+(n===1?'day':'days');
+const pctNumber=(n,d)=>d?n/d:0;
+const ratingDistribution=rs=>[['1 or less',rs.filter(r=>r.star>0&&r.star<=1).length],['Over 1–2',rs.filter(r=>r.star>1&&r.star<=2).length],['Over 2–3',rs.filter(r=>r.star>2&&r.star<=3).length],['Over 3–4',rs.filter(r=>r.star>3&&r.star<=4).length],['Over 4–5',rs.filter(r=>r.star>4&&r.star<=5).length]];
