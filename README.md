@@ -1,3 +1,12 @@
+# Between the Pages — v1.6
+
+## Design studio
+Open **Customize → Design studio** or use the **Design studio** button during a presentation. Choose typography, spacing, custom colors, and independent Story/PDF and Kobo layout presets. Use the actual export preview to check dense cards. Arrange the 18 middle cards using drag and drop or up/down buttons; the opening and personality cards stay fixed. Configure up to three custom statistics cards, each combining up to three existing computed card statistics, and include them in your selection of 18 middle cards. Edit any selected card heading; headings are session-only. The opening and ending count toward exactly 20 cards.
+
+Generic design preferences (colors, typography, spacing, layout presets, card ordering and statistic source IDs) are saved on the device. Custom headings, imported books, and calculated statistics are not saved. Reset design settings from the studio. The active 20-card selection itself is session-only; reselect custom cards after importing a new backup. Colors with low contrast display a warning; choose accessible colors before exporting. Larger type may be reduced automatically when required to fit dense cards. The standard EPUB and HTML keep reflowable text; illustrated exports use the layout controls.
+
+Deploy the full package together, including `sw.js` with its bumped release. Existing installed users can check for updates.
+
 # Between the Pages
 
 An independent, browser-based reading recap generator for Bookmory backups. Import a backup, select an annual, monthly or lifetime edition, customize 20 cards, and save story PNGs or a text summary.
@@ -42,7 +51,7 @@ To update GitHub Pages, replace `index.html`, `README.md` and `CHANGELOG.md`. No
 
 ## Version 1.3 — Visual identity
 
-Choose Wrapped, Dark Academia, Literary Journal, Midnight Reader, Vintage Library or E-Ink during personalization. Each theme has a coordinated set of card palettes and decorative treatment. Change the theme while presenting without resetting your card or edition. Show all cards and 1080 × 1920 PNG exports use the selected colors; exported filenames include the theme. The E-Ink style is a light, high-contrast palette, not an EPUB export. In v1.3 the theme was session-only; v1.5 remembers only the theme preference locally.
+Choose Wrapped, Dark Academia, Literary Journal, Midnight Reader, Vintage Library or E-Ink during personalization. Each theme has a coordinated set of card palettes and decorative treatment. Change the theme while presenting without resetting your card or edition. Show all cards and 1080 × 1920 PNG exports use the selected colors; exported filenames include the theme. The E-Ink style is a light, high-contrast palette, not an EPUB export. In v1.3 the theme was session-only; v1.5 added persistent theme preferences and v1.6 adds persistent generic design preferences.
 
 Replace index.html, README.md and CHANGELOG.md to upgrade. No dependencies or server changes.
 
@@ -75,7 +84,7 @@ Upload **all** files in this release (including the `icons/` folder, `manifest.w
 2. On iPhone/iPad, use Safari → Share → Add to Home Screen (enable Open as Web App if shown). On Android/Chromium, use the install button when offered or the browser menu. On desktop, use Chrome/Edge install or Safari Add to Dock when available.
 3. Reopen the app offline; import a backup already saved to your device or explore the demo. Exports run offline. Optional external book covers require internet.
 
-Only public application files are cached. Only the chosen theme ID is stored in localStorage; imported backups, reading results and exports are not stored by the app in persistent storage or service-worker caches. Reloading clears imported data. Browser-managed caches and preferences can be evicted or removed. Exports saved by the user remain in their chosen download location.
+Only public application files are cached. The chosen theme ID and generic design preferences are stored in localStorage; imported backups, reading results and exports are not stored by the app in persistent storage or service-worker caches. Reloading clears imported data. Browser-managed caches and preferences can be evicted or removed. Exports saved by the user remain in their chosen download location.
 
 Updates: keep `sw.js` at the same URL; bump its `RELEASE` constant on every release changing cached assets. New workers precache the new shell and wait until existing windows close or the user chooses Update now. The update prompt warns about losing in-memory reading data and blocks an update while an export is running. Other open tabs are not forcibly reloaded. Check for updates from the welcome screen, or let the app check on return to the foreground. GitHub Pages propagation can take time; deploy all files in one commit.
 

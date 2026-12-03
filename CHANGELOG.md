@@ -1,3 +1,12 @@
+# v1.6 — Design studio
+
+- Custom colors with contrast feedback, typography and spacing controls.
+- Drag ordering and touch-friendly move buttons for the 18 middle cards.
+- Three configurable statistics cards and session-only custom headings.
+- Separate story/PDF and Kobo layout presets and live illustrated previews.
+- Persist generic design preferences; preserve privacy and file picker hotfix.
+- Bump service worker cache release to 1.6.
+
 # v1.5.1 — Backup file picker hotfix
 
 - Remove the native file-type filter to allow selection of custom .bookmory extensions, including on Apple file pickers. Existing size and database validation remain in place.

@@ -1,6 +1,6 @@
-// Between the Pages 1.5.1 — cache only the public application shell.
+// Between the Pages 1.6 — cache only the public application shell.
 // Bump RELEASE on every deployment that changes a cached file.
-const RELEASE = '1.5.1';
+const RELEASE = '1.6';
 const PREFIX = 'btp-shell:' + self.registration.scope + ':';
 const CACHE = PREFIX + RELEASE;
 const url = path => new URL(path,self.registration.scope).href;
