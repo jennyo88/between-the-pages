@@ -45,3 +45,9 @@ Data Review shows the current entire-library counts, coverage, warning titles an
 5. Verify mobile Safari, worker import, offline PWA cache upgrade, persistent storage, exports and physical Kobo before declaring stabilization complete.
 
 Run `node tests/reading-model.test.cjs` plus the three existing test suites. The fixtures are fictional. Real private backups are only used for local regression checks and are never packaged.
+
+## v1.17 compatible extensions
+
+Schema version 1 accepts optional `books[].createdDate`, `readings[].startedDate`, `readings[].endedDate`, and `sessions[].startedDate` strings in strict `YYYY-MM-DD` format. When supplied, the corresponding millisecond field must be null; a real timestamp must not be paired with an ambiguous second date. Bookmory continues to use recorded milliseconds and browser-local display dates. No synthetic midnight timestamps are introduced.
+
+A future adapter must supply an explicit nonempty `source.libraryId` to `UniversalAnalytics.project`, namespace stable IDs by source library, and declare `source.capabilities.abandonment` if abandonment is known to be supported. The Bookmory adapter can accept an optional libraryId in developer calls; ordinary existing imports retain the previous same-library ID policy. `ReadingModel.compare` rejects explicitly different library IDs. The developer projection does not merge libraries or enable importing normalized JSON. See UNIVERSAL-ANALYTICS.md.

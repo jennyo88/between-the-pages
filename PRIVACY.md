@@ -1,4 +1,4 @@
-# Privacy — Between the Pages v1.15
+# Privacy — Between the Pages v1.17
 
 Between the Pages is a static, independent browser application. Bookmory backups are read and processed locally. There is no application server, analytics tracker, user account or automatic upload. The public hosting provider may keep ordinary request logs. Your original backup is never edited. Reloading discards the imported database and session-specific heading text. The service worker caches only the public application shell.
 
@@ -23,3 +23,7 @@ Generated files are local downloads. Wrapped exports can contain reading statist
 ## v1.16 normalized model
 
 The reading model is created in memory from the imported backup and is not automatically saved. Data Review can display source-linked validation warnings. A confirmed normalized JSON export contains private book metadata, reading events, timer durations and dates, source identifiers, cover references, and note metadata, but not note text or embedded image bytes. The JSON is not a backup-restore format. Review it before sharing. Comparison is intended only for two snapshots of your own same-source library; it does not merge them.
+
+## v1.17 analytics
+
+The edition coverage report is calculated in memory. The statistics JSON export now includes aggregate coverage counts, unknown-date counts and nullable totals for logged seconds and pages in finished books. No extra storage, external requests, data uploads or automatic cross-source merging are introduced. The developer projection is not a user-facing upload format.

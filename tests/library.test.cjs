@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const ctx=vm.createContext({console,Date,Intl,TextDecoder,TextEncoder,Blob,Response,DecompressionStream});
-for(const name of ['reading-model.js','core.js','library.js','localization.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets',name),'utf8'),ctx);
+for(const name of ['reading-model.js','core.js','universal-analytics.js','library.js','localization.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets',name),'utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx);
 run(`const t=Date.UTC(2025,0,1,12),u=Date.UTC(2025,0,2,12);const entry=(id,title,star)=>['books',id,{title,authors:['Author'],tags:'#Romance',reads:[{status:'DONE',start:t,end:u,star,page_type:'PAGE',total_page:100,read_timer_list:[{read_started_at:t,elapsed_sec:3600}]}]}];const before=normalize([entry('a','First',3),entry('b','Second',4)]);const after=normalize([entry('a','First',5),entry('c','Third',4)]);const delta=compareLibraries(after,before);`);
 assert.equal(run('delta.added[0].id'),'c');assert.equal(run('delta.removed[0].id'),'b');assert.equal(run('delta.changed[0].id'),'a');assert.equal(run('delta.finishes'),0);assert.equal(run('delta.seconds'),0);

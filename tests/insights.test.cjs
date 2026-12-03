@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const ctx=vm.createContext({console,Date,Intl,TextDecoder,TextEncoder,Blob,Response,DecompressionStream});
-for(const name of ['reading-model.js','core.js','insights.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets',name),'utf8'),ctx);
+for(const name of ['reading-model.js','core.js','universal-analytics.js','insights.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets',name),'utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx);
 run(`const a=Date.UTC(2025,0,1,12),b=Date.UTC(2025,0,2,12),c=Date.UTC(2025,1,1,12);const d=normalize([['books','a',{title:'Story A',authors:['Writer'],tags:'#Romance #DarkRomance #Manga #MysteryTag',reads:[{status:'DONE',start:a,end:b,star:5,book_type:'eBook',page_type:'PAGE',total_page:100,read_timer_list:[{read_started_at:a,elapsed_sec:3600}]}]}],['books','b',{title:'Story B',authors:['Other'],tags:'#Fantasy',reads:[{status:'DONE',start:b,end:c,star:3,book_type:'audioBook',read_timer_list:[{read_started_at:b,elapsed_sec:1800}]}]}],['books','c',{title:'Story A',authors:['Writer'],reads:[{status:'DONE'}]}],['streak_caches','2025-01-03',{}]]);const f={from:'2025-01-01',to:'2025-01-31'};`);
 assert.equal(run('insightCompute(d,f).done.length'),1);

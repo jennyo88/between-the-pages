@@ -73,3 +73,5 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 
 /* Reading model coverage: responsive, no chart ambiguity. */
 .model-coverage{list-style:none;padding:0;margin:.75rem 0}.model-coverage li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;padding:.65rem 0;border-bottom:1px solid currentColor}.model-coverage li span{font-variant-numeric:tabular-nums;text-align:right}
+
+.coverage-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem 1rem;font-size:.88rem;margin:.8rem 0}.coverage-list dt,.coverage-list dd{margin:0;overflow-wrap:anywhere}.coverage-list dd{text-align:right}.choices label:has(input[data-unavailable]){opacity:.6}

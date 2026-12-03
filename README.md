@@ -1,3 +1,17 @@
+# Between the Pages — v1.17 · Universal Analytics
+
+Deploy the entire ZIP at the existing GitHub Pages repository root in one commit. No intermediate releases are required.
+
+- Wrapped, Insights and Almanac share an edition-scoped evidence selector. Calendar editions use recorded calendar dates; Lifetime also counts undated completed records without placing them in calendar graphics.
+- Missing timer totals, page lengths and ratings are unavailable rather than zero. Partial coverage is shown in the new **Data availability for this edition** panel and in the Insights view. Statistics JSON includes aggregate coverage and nullable numeric totals.
+- Classic, Essentials, Smart and custom selection skip unavailable cards. A selected card can return when changing periods if evidence becomes available. The 20-card maximum and all twelve themes remain unchanged.
+- Recognized formats are ranked ahead of unknown formats; dates alone do not establish reading activity or time of day. Ratings and page-based lengths are limited to qualifying records.
+- Developer bridge: `UniversalAnalytics.project(model)` supports explicit source-library namespaces and calendar-only dates without fabricating timestamps. `UniversalAnalytics.scope` applies the same evidence rules to the projected reading records. Bookmory remains the only production importer; this bridge is not a new supported upload format or a merge engine.
+
+Test with `for f in tests/*.cjs; do node "$f"; done`. Five suites cover the previous model, core analytics, Insights, library and the new mixed-capability scenarios. See `UNIVERSAL-ANALYTICS.md` for the scope contract. Browser compatibility verification is limited to injected Chromium (navigation and native PWA updates are not exercised); physical Kobo, Safari, and complete Spanish localization remain pending.
+
+---
+
 # Between the Pages — v1.16 · Data Foundation
 
 Deploy the complete ZIP contents in one commit, preserving directories. The existing 20-card Wrapped, twelve themes, Insights, Literary Almanac, Cover Library, Time Capsule and optional local storage controls remain available.

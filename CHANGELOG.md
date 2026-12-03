@@ -1,3 +1,12 @@
+# v1.17 — Universal Analytics
+
+- Share period selection and data-availability policies across Wrapped, Insights and the Almanac.
+- Add edition coverage report, nullable aggregate totals and automatically omit unavailable Wrapped cards.
+- Retain undated completions in Lifetime; never assign them to a guessed calendar date or infer activity from finish dates.
+- Add developer-only common projection with optional calendar-date fields and explicit source-library namespaces; reject invalid/ambiguous date precision and cross-library comparison.
+- Improve clock, format, abandonment, TBR and rating sample handling. Preserve 20-card cap, theme collection, previous storage/cover controls and export formats.
+- Add mixed-capability tests and update the application-shell cache to 1.17. Additional platform importers, full localization and physical-device verification remain pending.
+
 # v1.16 — Data Foundation
 
 - Add canonical schema v1, Bookmory adapter, field provenance, scoped record IDs and relational validation. Preserve the existing Bookmory-facing analytics through a compatibility projection.

@@ -1,14 +1,13 @@
-# Development direction after v1.16
+# Development direction after v1.17
 
-The Data Foundation is implemented for Bookmory, with a versioned schema and a compatibility projection. The next step is release hardening and fixture-driven expansion, not another increase in Wrapped cards.
+The shared scope, missing-data policy and developer projection are in place. Bookmory is still the only production importer.
 
 | Release | Goal | Acceptance criteria |
 | --- | --- | --- |
-| 1.16.1 | Stabilization | Complete Spanish localization; validate worker/main-thread import, mobile Safari, real IndexedDB and PWA updates, physical Kobo, accessibility and all twelve themes. |
-| 1.17 | Universal analytics bridge | Shared projection for date-only and timestamped sources, per-metric capability and missing-data rules, explicit source-library namespaces, import preview, test with synthetic mixed-capability fixtures. |
-| 2.0 | Beyond Bookmory | Import real Goodreads CSV and StoryGraph exports using verified fixtures; show which metrics cannot be calculated, preserve separate reading events and raw provenance; no automatic merges. |
-| 2.1 | E-reader companion | Read-only KOReader and Kobo export adapters after verifying actual formats. |
-| 2.2 | Unified library | User-reviewed duplicate suggestions and reversible reconciliation across sources. |
-| 2.3 | Literary archive | Opt-in portable library vault, versioned restore bundles, storage quota/deletion controls. |
+| 1.17.1 | Stabilization | Finish Spanish localization, accessibility review, Safari, PWA cache upgrades, IndexedDB and physical Kobo testing. Harden legacy advanced analytics for partial evidence. |
+| 2.0 | Beyond Bookmory | Verify real Goodreads CSV and StoryGraph exports, implement read-only adapters with source namespaces, preview coverage and unsupported metrics before accepting import, preserve date precision and record identity. Validate on anonymized fixtures. |
+| 2.1 | E-reader companion | Verify actual KOReader and Kobo data formats; implement read-only adapters. |
+| 2.2 | Unified library | User-reviewed, reversible duplicate suggestions and cross-source reconciliation; no silent merges. |
+| 2.3 | Literary archive | Versioned portable library vault and restore with explicit opt-in, privacy and quota controls. |
 
-Keep Wrapped at 20 cards. Prioritize accuracy, source attribution, privacy and test coverage. See DATA-MODEL.md for adapter requirements.
+Keep the Wrapped cap at 20 cards. Do not infer session time, actual pages read, or activity dates from a completion date alone. Obtain verified source fixtures before declaring support for other platforms.
