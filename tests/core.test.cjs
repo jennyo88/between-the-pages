@@ -24,3 +24,9 @@ assert.throws(()=>get('sqliteRows(new Uint8Array(32).buffer)'),/Not a SQLite/);
 const started=performance.now();assert.equal(get(`normalize(Array.from({length:20000},(_,i)=>['books',String(i),{title:'Synthetic',reads:[{status:'DONE',start:fixtureDate,end:fixtureDate,read_timer_list:[]}]}])).reads.length`),20000);
 console.log('PASS: 20,000 synthetic records normalized in '+Math.round(performance.now()-started)+' ms (local Node runtime; not a browser benchmark).');
 console.log('PASS: known counts, pages, timer duration, invalid ratings, missing data, dates, median, invalid files.');
+
+assert.equal(get(`genres({tags:'#Romance #DarkRomance #FantasyRomance #EBook #Seinen #Manga #GreekMythology'}).sort().join(',')`),'Fantasy,Romance');
+assert.equal(get(`tropes({tags:'#EnemiesToLovers #Enemies to lovers #Hockey #DarkRomance #SlowBurn'}).sort().join(',')`),'Enemies to lovers,Slow burn');
+assert.equal(get(`['eBook','audioBook','paperBook','hardCover','pocketBook','unknown'].map(readingFormat).join('|')`),'Ebooks|Audiobooks|Physical books|Physical books|Physical books|Other / unknown');
+assert.equal(get(`ratingDistribution([{star:0},{star:.5},{star:1},{star:1.5},{star:2.5},{star:3.5},{star:4.5},{star:5}]).map(x=>x[1]).join(',')`),'2,1,1,1,2');
+console.log('PASS: genre aliases, excluded formats and audience tags, trope normalization, physical format grouping and non-overlapping rating buckets.');
