@@ -1,3 +1,12 @@
+# v1.17.1 — Quick Wrapped
+
+- Add a prominent one-step backup picker that imports, selects the latest completion year, chooses supported cards, prepares covers and creates the PDF automatically.
+- Provide explicit online cover permission or a local-only alternative, progress feedback and a persistent in-session download link.
+- Add a quick PDF action for an already imported backup using the selected period; preserve manual customization, stored designs and templates.
+- Clear pending quick intent on cancelled/manual imports, release obsolete report URLs and lock navigation while the quick report is being prepared.
+- Add English/Spanish quick controls and update the service worker shell to 1.17.1.
+- Browser workflow tested with mocked cover responses; real providers and native device download handling remain unverified.
+
 # v1.17 — Universal Analytics
 
 - Share period selection and data-availability policies across Wrapped, Insights and the Almanac.

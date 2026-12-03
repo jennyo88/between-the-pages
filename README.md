@@ -1,3 +1,18 @@
+# Between the Pages — v1.17.1 · Quick Wrapped
+
+Deploy the full ZIP contents at the GitHub Pages repository root in one commit. No intermediate releases are required.
+
+## Quick Wrapped: one-step report creation
+
+- On the welcome screen, choose **Choose backup & create report with covers** and select your Bookmory backup. Quick Wrapped automatically selects the latest year with dated completed reads (or Lifetime if no such year exists), uses the signature Wrapped theme, selects up to 20 supported cards, prepares featured covers and generates the illustrated PDF.
+- The browser attempts to download the PDF automatically. A retained **Download PDF** link appears as a fallback if the browser blocks automatic downloads. The link remains available during the session via Export.
+- Cover permission is explicit: the online button allows requests to original HTTPS cover hosts and Open Library using available ISBNs. Unavailable covers are omitted. The **Create report without online requests** option keeps cover retrieval local-only.
+- After importing manually, Quick Wrapped is also available on the setup screen using your selected period. Quick mode resets the current session design to curated defaults without overwriting saved templates or stored preferences. All manual customization, themes and other export formats remain available.
+
+Verification: five existing Node test suites; injected Chromium mobile-viewport workflow using a private Bookmory backup and simulated cover responses; online and offline paths, PDF page count and download fallback link, cancellation, manual import, and undated Lifetime handling. Actual cover host availability, automatic download behavior on Safari and native PWA deployment were not tested. No personal backup or generated personal report is included in the deployment ZIP.
+
+---
+
 # Between the Pages — v1.17 · Universal Analytics
 
 Deploy the entire ZIP at the existing GitHub Pages repository root in one commit. No intermediate releases are required.

@@ -1,4 +1,4 @@
-# Privacy — Between the Pages v1.17
+# Privacy — Between the Pages v1.17.1
 
 Between the Pages is a static, independent browser application. Bookmory backups are read and processed locally. There is no application server, analytics tracker, user account or automatic upload. The public hosting provider may keep ordinary request logs. Your original backup is never edited. Reloading discards the imported database and session-specific heading text. The service worker caches only the public application shell.
 
@@ -14,7 +14,7 @@ Local storage is not encrypted by the application, is available to this site on 
 
 ## Optional online covers
 
-Remote cover retrieval is off by default and requires explicit session permission. When enabled, the browser requests original HTTPS cover URLs and, if separately allowed, Open Library ISBN cover URLs. Image providers can observe IP address and ordinary request metadata. Requests omit credentials and referrers. Cover retrieval can fail because of browser cross-origin restrictions; missing covers are omitted by default. Book titles/reading history are not sent to a server for analytics. Cover settings are remembered but network permission resets on a new backup. Respect third-party image rights.
+Remote cover retrieval is off by default and requires explicit session permission. Quick Wrapped’s online button explicitly enables original-host and ISBN cover requests for the current backup; the local-only quick button disables both. Quick PDFs are held in session memory, with a download link, and are not automatically archived. The browser may save the PDF to its downloads folder. When enabled, the browser requests original HTTPS cover URLs and, if separately allowed, Open Library ISBN cover URLs. Image providers can observe IP address and ordinary request metadata. Requests omit credentials and referrers. Cover retrieval can fail because of browser cross-origin restrictions; missing covers are omitted by default. Book titles/reading history are not sent to a server for analytics. Cover settings are remembered but network permission resets on a new backup. Respect third-party image rights.
 
 ## Exports
 
