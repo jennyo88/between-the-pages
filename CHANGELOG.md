@@ -1,3 +1,13 @@
+# v1.15 — cumulative literary companion release
+
+- **1.11.1:** Opt-in correction profile persistence and validated JSON exchange; compare backups using stable book IDs and relevant metadata/reading changes.
+- **1.12:** Literary Almanac with monthly chapters, full dated completion list, selected Wrapped, optional notes/reflection and four export formats.
+- **1.12.1:** Cover manager with search, edition filter, preparation status, manual attachment, explicit local save/restore/delete, book cards and cover mosaics.
+- **1.13:** Time Capsule with immutable PDF snapshots, summary comparison, portable archive JSON, deletion and local size limits.
+- **1.14:** Six new coordinated design systems, with shared browser and canvas treatments; original six themes and all design settings remain available.
+- **1.15:** Expanded Spanish navigation, main card vocabulary and literary library UI; not full localization of every advanced analytic/export string.
+- Service-worker shell updated; Wrapped remains at 20 maximum. No personal data included.
+
 # v1.11 — Reading Insights
 
 This release adds a dedicated, interactive Insights workspace without changing the Gallery Edition card layouts or 20-card limit.

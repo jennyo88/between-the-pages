@@ -1,3 +1,34 @@
+# Between the Pages — v1.15 (cumulative release)
+
+Upload the **entire ZIP contents** to the existing GitHub Pages repository, preserving the directory structure and replacing the old application files. Deploy in one commit. No external libraries, backend or accounts are required. The original Wrapped remains capped at 20 cards.
+
+## What is included since v1.11
+
+| Milestone | Implemented in this cumulative release |
+| --- | --- |
+| 1.11.1 Data Review | Explicitly saved tag correction profile, JSON import/export/reset, compare a second backup against the current library by entry ID. Existing record inspector and quality report retained. |
+| 1.12 Literary Almanac | Separate illustrated or reflowable book with selected Wrapped, monthly summaries, complete chronological completion list (including rereads), optional plain-text notes and personal reflection. EPUB, fixed-layout Kobo EPUB, PDF and offline HTML. |
+| 1.12.1 Cover Library | Search and filter books, prepare visible covers, attach or replace locally, save/restore/delete cover assets on-device, single book-card PNG, visible mosaic and multi-sheet ZIP cover wall. |
+| 1.13 Time Capsule | Explicitly save immutable illustrated PDF editions and summary metrics; list, compare, download, export/import archive JSON and delete. |
+| 1.14 Signature designs | Six additional layout treatments: Modernist, Art Deco, Literary Scrapbook, Manga Editorial, Risograph and Monochrome Press. Existing six themes retained. |
+| 1.15 Localization | Expanded Spanish navigation, new library screens and common Wrapped card narratives and metrics. Advanced methodology, some graph labels, export captions and interface text remain English. Not a complete translation. |
+
+## Where to find the new experiences
+
+Import your Bookmory backup as usual. The personalization screen contains buttons for Data Review, Literary Almanac, Cover Library and Time Capsule; the presentation's More tools menu also opens the library. Reading Insights retains independent filters. Select a year, month or lifetime edition in personalization before exporting an Almanac. The Almanac is separate from Wrapped and uses its edition. The illustrated Almanac has a 250-page safety limit; use reflowable EPUB or offline HTML for larger editions. A reading-list entry is a finish, not necessarily a distinct book. Notes are opt-in and include plain text extracted from Bookmory's Quill records; embedded media are excluded. Cover artwork uses already prepared images; missing images are omitted by default. The archive saves the currently selected cards as a PDF, not the underlying backup. It is not an editable or restorable raw reading library.
+
+**Local persistence:** Correction profiles are saved only by explicit action (localStorage). Saved covers and PDF archive editions use IndexedDB. Importing a backup or making a Wrapped does not automatically save it. Profiles may be exported as JSON; covers can be deleted; archived editions have portable JSON backups and individual deletion. Archive cap: 30 editions / 128 MB; cover budget: 64 MB encoded images. Browser storage limits and eviction may be lower. Data is not synced between devices. Clearing the current backup does not delete opt-in saved content. See PRIVACY.md.
+
+**Testing:** Core, Insights and library Node tests are provided. Mobile Chromium tests used an injected application document because test website navigation was blocked. Persistence was tested against simulated storage, not real IndexedDB; actual PWA install/update, Safari, live cover hosts and physical Kobo rendering remain unverified. The earlier 938-entry backup was used privately for regression tests; no real backup or reading exports are distributed.
+
+```
+node tests/core.test.cjs
+node tests/insights.test.cjs
+node tests/library.test.cjs
+```
+
+## Earlier release history (historical documentation)
+
 # v1.11 — Reading Insights
 
 This release adds a dedicated, interactive Insights workspace without changing the Gallery Edition card layouts or 20-card limit.

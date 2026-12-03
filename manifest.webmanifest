@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Between the Pages",
   "short_name": "Between Pages",
-  "description": "Your reading life, wrapped. Create a private reading recap with up to 20 cards and explore your Bookmory reading insights.",
+  "description": "Your reading life, wrapped. Private reading insights, an illustrated almanac, and a local literary time capsule.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
