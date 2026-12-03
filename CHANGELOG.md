@@ -1,3 +1,11 @@
+# v1.7.1 — Curated analytics and flexible card count
+
+- Set a hard maximum of 25 total cards (including the fixed opening and ending); no mandatory 20-card count.
+- Introduce Essentials (12), Classic (20), and Extended (25) presets and grouped card selection.
+- Combine overlapping growth, activity, pace, author, series, cohort and rating cards; replace repeated awards with goals and annotations.
+- Keep specialist and original analytics accessible in grouped dashboard sections and custom statistic sources.
+- Use selected count in presentation, offline HTML and all export formats; bump service worker cache release.
+
 # v1.7 — Advanced reading analytics
 
 - Twelve optional analytics cards and an independent overview with calculation notes.

@@ -1,3 +1,9 @@
+# Between the Pages — v1.7.1: Curated cards
+
+Choose **Essentials (12)**, **Classic (20)** or **Extended (25)**, or freely select 2–25 total cards. Opening and personality are fixed. The 23 standard middle-card choices are grouped by subject, with three optional custom cards. At the cap, deselect a card before choosing another. All exports follow the actual selected count. Related growth, activity gaps, weekend reading, author discovery, rereads, completion cohorts and rating trends have been consolidated; redundant or specialist insights remain in grouped Advanced Analytics and as custom statistic sources. Detailed raw measures retain their original definitions. Design settings continue to be saved locally, not personal data. Deploy the entire package, including the updated service worker.
+
+## Previous releases (historical descriptions)
+
 # Between the Pages — v1.7
 
 ## Advanced analytics (v1.7)
