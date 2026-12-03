@@ -1,3 +1,7 @@
+# v1.10.4 — Gallery Edition
+
+A full 20-card visual audit: proportional quarterly/monthly/yearly book-stack skyline (illustrative layers), open-book cover and literary bookplate finale, quieter framing, larger cover spotlights, balanced galleries, distinct author/series rankings and collection tabs, clearer trope lollipops, calendar aligned Monday–Sunday, goal ruler, same-day finish split, and explicit rating interval labels. Existing analytics, preferences, templates, cover defaults, PWA and 20-card maximum retained.
+
 # v1.10.3 — Graphic editorial polish
 
 - Shared graphics for rating distribution, calendar, same-day finishes, TBR timeline, goal progress and logged-time equivalents.
