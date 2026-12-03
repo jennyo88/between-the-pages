@@ -4,3 +4,5 @@ Between the Pages processes reading backups locally in memory. No analytics, acc
 
 
 Version 1.6 also stores generic design preferences: palette, typography, spacing, layout presets, ordering, and statistic source identifiers. Custom heading text, imported records and calculated results remain in memory. Reset design preferences in the design studio or clear site storage.
+
+Smart selection, Reading DNA and posters are computed locally. Posters include reading statistics and titles even when those cards are not selected; review before sharing. No cover lookups occur during poster generation.

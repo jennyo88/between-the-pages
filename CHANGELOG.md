@@ -1,3 +1,11 @@
+# v1.8 — Storytelling update
+
+- Smart Wrapped: data-aware selection, flexible up to 25.
+- Seven layout families for presentation and illustrated export.
+- Reading DNA finale, with disclosed rules and missing data handling.
+- Theme-aware 1800 × 2400 reading poster.
+- Preserve unrestricted file picker and PWA; bump cache version.
+
 # v1.7.1 — Curated analytics and flexible card count
 
 - Set a hard maximum of 25 total cards (including the fixed opening and ending); no mandatory 20-card count.

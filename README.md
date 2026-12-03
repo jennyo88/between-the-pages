@@ -1,4 +1,4 @@
-# Between the Pages — v1.7.1: Curated cards
+# Between the Pages — v1.8: Curated cards
 
 Choose **Essentials (12)**, **Classic (20)** or **Extended (25)**, or freely select 2–25 total cards. Opening and personality are fixed. The 23 standard middle-card choices are grouped by subject, with three optional custom cards. At the cap, deselect a card before choosing another. All exports follow the actual selected count. Related growth, activity gaps, weekend reading, author discovery, rereads, completion cohorts and rating trends have been consolidated; redundant or specialist insights remain in grouped Advanced Analytics and as custom statistic sources. Detailed raw measures retain their original definitions. Design settings continue to be saved locally, not personal data. Deploy the entire package, including the updated service worker.
 
@@ -104,3 +104,6 @@ Local testing: run `python3 -m http.server 8000` from the release directory and 
 ## v1.5.1 — Backup file picker
 
 The file chooser no longer filters by extension. Select your original `.bookmory` backup without renaming it; unsupported files are rejected by the existing importer. Deploy both `index.html` and `sw.js` together. Existing installations can use Check for updates and Update now to activate the new cache.
+
+## v1.8 Storytelling
+Smart Wrapped recommends evidence-supported cards, with a maximum of 25 (fewer for sparse data). Click a manual preset or edit selections to leave smart mode. Reading DNA replaces the finale with six transparent descriptive scores, not population percentiles; missing data remains unavailable. The six scores and rules are included in text exports. Nine export choices include a 1800 × 2400 annual poster using title tiles instead of external covers. Poster summarizes the edition independently of card selection. Illustrated exports use layout-specific typography and accents. Reflowable EPUB and offline HTML prioritize readable text.
