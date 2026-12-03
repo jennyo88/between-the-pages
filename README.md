@@ -1,8 +1,18 @@
-# Between the Pages — v1.10: Refinement & Accessibility
+# Between the Pages — v1.10.1: The Illustrated Edition
 
 A reusable design library for your Bookmory reading recap. All six themes, the Graphic Edition visual renderer, Smart Wrapped, Reading DNA, annual poster, and 2–25 card limit remain in place.
 
-## Version 1.10
+## Version 1.10.1 — The Illustrated Edition
+
+- Open Personalize → Design Studio → Book artwork & literary art. Defaults: **Gallery**, **Optimized**, **Omit missing covers**. Generative art is on. Cover preferences are local device preferences, not part of template JSON.
+- Embedded Bookmory ZIP images are extracted locally (8 MB per image, 32 MB combined). Use Prepare covers & preview to populate the gallery. Exports also prepare the necessary covers automatically. Enable online downloads only if you want requests to the original HTTPS image hosts; optionally allow ISBN lookups on Open Library. Online permission resets when the backup changes or the app reloads.
+- Cover preparation is best-effort and bounded. Only browser-readable raster images are embedded; CORS, offline access, image-host restrictions or missing metadata can prevent retrieval. Missing covers are omitted by default; choose title or illustrated tiles if desired. If a host blocks downloads, attach your own local cover file to a featured book. The Prepare button retries unavailable images. The app does not use a proxy or circumvent image-host restrictions.
+- Cover galleries are used for five-star reads, top authors, top series and individual book spotlights. Poster and square summary use favorite covers. Story PNG, bulk ZIP, PDF and Kobo EPUB rasterize the artwork; reflowable EPUB packages JPEG assets and offline HTML embeds data URLs. JSON and TXT remain text/metadata only. All downloads remain usable offline; review before sharing because covers may be copyrighted.
+- The opening bookshelf draws up to 300 recorded completions, with page-based heights and tag-based patterns; the reading orbit shows up to 366 dates, with longer periods using two chronological rings. Achievement badges use explicit recorded milestones (30-day streak, 100 completions, at least one five-star read). The Reading DNA fingerprint maps existing trait scores to bands. These enhance existing cards, not the count. Toggle generative art off to restore the previous graphics.
+- Deploy the full folder structure, including the new `assets/illustrated.js` and `sw.js` (cache version 1.10.1). No server or API key required.
+- Verified the existing core suite, real 938-book import with 222 completions, both embedded files extracted, real local cover decoding, default no-network/omit behavior and all nine export choices with synthetic successful image responses in injected Chromium. Actual remote-host CORS, Safari, native worker/PWA installation and Kobo hardware remain unverified.
+
+## Version 1.10 (previous release)
 
 - Personalize with quick links to Cards, Themes, Templates, Design Studio and Insights; presets appear before the checklist and the start button remains reachable. The presentation toolbar has a compact More tools menu and a direct Export button.
 - Keyboard focus indicators, labeled controls, current-card semantics, larger interactive targets, reduced-motion preference and system reduced-motion support. Spanish navigation preview is optional; card narratives, analytics details and exported content remain English. The browser remembers language and motion preferences locally.
@@ -38,7 +48,7 @@ The library stores no backup, book titles, ratings, calculated values or custom 
 
 ## Deployment
 
-Upload the complete release contents to the existing GitHub Pages repository root, including `index.html`, `sw.js`, `manifest.webmanifest`, `icons/`, and documentation. The service worker release is 1.10; use Check for updates / Update now in an installed app after deployment. No server or new dependencies are required. Browser storage may be cleared or evicted; keep exported copies of valuable templates.
+Upload the complete release contents to the existing GitHub Pages repository root, including `index.html`, `sw.js`, `manifest.webmanifest`, `icons/`, and documentation. The service worker release is 1.10.1; use Check for updates / Update now in an installed app after deployment. No server or new dependencies are required. Browser storage may be cleared or evicted; keep exported copies of valuable templates.
 
 ## Earlier v1.9 verification
 

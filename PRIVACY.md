@@ -5,7 +5,7 @@ Between the Pages processes reading backups locally in memory. No analytics, acc
 
 Version 1.6 also stores generic design preferences: palette, typography, spacing, layout presets, ordering, and statistic source identifiers. Custom heading text, imported records and calculated results remain in memory. Reset design preferences in the design studio or clear site storage.
 
-Smart selection, Reading DNA and posters are computed locally. Posters include reading statistics and titles even when those cards are not selected; review before sharing. No cover lookups occur during poster generation.
+Smart selection, Reading DNA and posters are computed locally. Posters include reading statistics and titles even when those cards are not selected; review before sharing. In versions before 1.10.1, no cover lookups occurred during poster generation.
 
 
 ## Version 1.9 — saved templates
@@ -13,3 +13,6 @@ The Template Library stores explicitly named design templates in browser localSt
 
 ## Version 1.10 — interface preferences and import processing
 Language (English or Spanish navigation preview) and motion preferences are saved locally. The import worker processes files on the device and returns records to the main application in memory. No backup is written to browser storage by the worker. The service worker only caches public shell assets, including scripts and CSS. No personal data is included in the supplied regression tests.
+
+## Version 1.10.1 — cover artwork
+Cover mode, quality, missing-cover behavior and generative-art preference are stored locally. Remote permission and optional ISBN lookups are session-only and reset for a new backup. When enabled, the browser contacts original image URLs and optionally Open Library with the book ISBN; image hosts can observe those requests, your IP address and ordinary request metadata. Requests omit credentials and referrers. The backup itself is never uploaded. Local covers, manual attachments, decoded images and downloaded covers are stored in memory only by the application; the service worker does not cache them. Exports may embed cover artwork and personal reading information. Review them before sharing, and respect any copyright restrictions. Template exports do not include images or reading history.

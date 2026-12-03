@@ -1,3 +1,11 @@
+## v1.10.1 — The Illustrated Edition
+
+- Added optional offline-ready cover embedding for all visual exports, reflowable EPUB and self-contained HTML.
+- Gallery / Optimized / Omit defaults, optional online and ISBN retrieval, local archive extraction, manual cover attachment, bounded image decoding, memory-only cover cache and missing-image choices.
+- Added data-generated bookshelf, reading orbit, milestone badges and Reading DNA fingerprint to existing cards; preserved 25-card cap and old graphic fallback.
+- Added cover preparation progress and controls; no remote requests without permission. Updated service-worker shell and privacy documentation.
+- Preserved core analytics, six themes, design templates, export sizes and existing PWA features.
+
 ## v1.10 — Refinement & Accessibility
 
 - Reorganized setup shortcuts, preset order, persistent start action and presentation tools.

@@ -1,10 +1,10 @@
-// Between the Pages 1.10 — cache only the public application shell.
+// Between the Pages 1.10.1 — cache only the public application shell.
 // Bump RELEASE on every deployment that changes a cached file.
-const RELEASE = '1.10';
+const RELEASE = '1.10.1';
 const PREFIX = 'btp-shell:' + self.registration.scope + ':';
 const CACHE = PREFIX + RELEASE;
 const url = path => new URL(path,self.registration.scope).href;
-const SHELL = ['./index.html','./assets/styles.css','./assets/core.js','./assets/app.js','./assets/refinement.js','./assets/import-worker.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'].map(url);
+const SHELL = ['./index.html','./assets/styles.css','./assets/core.js','./assets/app.js','./assets/refinement.js','./assets/illustrated.js','./assets/import-worker.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'].map(url);
 const INDEX = url('./index.html');
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})));})());
