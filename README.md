@@ -1,0 +1,21 @@
+# Between the Pages
+
+An independent, browser-based reading recap generator for Bookmory backups. Import a backup, select an annual, monthly or lifetime edition, customize 20 cards, and save story PNGs or a text summary.
+
+## Publish on GitHub Pages
+
+Create a repository named `between-the-pages`. Upload the contents of this folder (not the containing folder) to the root of `main`. In Settings → Pages, choose Deploy from a branch → `main` → `/ (root)` → Save. Your project site URL will be `https://YOUR-USERNAME.github.io/between-the-pages/`.
+
+For an existing user site, put the files in a `between-the-pages` subfolder of its publishing source instead. Do not replace an existing site's index.html.
+
+## Privacy
+
+No personal reading data is embedded. Files are processed in memory by the browser, and there is no server upload, analytics or storage of imported backups. Clearing data or reloading discards the imported data. Optional online covers are off by default and make external HTTPS image requests when enabled. GitHub Pages itself is hosted by GitHub. A content security policy blocks script network requests.
+
+Never commit real backups, exported private reading data, or personal EPUB files unless you deliberately want them public. The included gitignore is a convenience, not a security guarantee.
+
+## Compatibility
+
+The importer supports the tested Bookmory SQLite entry-table schema and ZIP backups containing a compatible database. A browser that supports DecompressionStream with deflate-raw is needed for compressed backups; otherwise extract the database and import it directly. Encrypted and incompatible databases are not supported. Reading dates use the browser's local time zone. No affiliation with Bookmory or Spotify.
+
+No build step, API key, or backend required.
