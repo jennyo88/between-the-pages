@@ -19,3 +19,11 @@ Never commit real backups, exported private reading data, or personal EPUB files
 The importer supports the tested Bookmory SQLite entry-table schema and ZIP backups containing a compatible database. A browser that supports DecompressionStream with deflate-raw is needed for compressed backups; otherwise extract the database and import it directly. Encrypted and incompatible databases are not supported. Reading dates use the browser's local time zone. No affiliation with Bookmory or Spotify.
 
 No build step, API key, or backend required.
+
+## Readability update
+
+Version 1.0.1 relaxes letter spacing, reduces heavy headline weights, and increases line heights in cards and PNG exports. Cards can expand vertically for longer text.
+
+## Balanced typography — v1.0.2
+
+Restores some headline and statistic weight while preserving the readable letter spacing, line heights, and wrapping of v1.0.1. PNG exports use corresponding heavier weights. Actual weight rendering depends on the system font.
