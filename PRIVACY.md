@@ -10,3 +10,6 @@ Smart selection, Reading DNA and posters are computed locally. Posters include r
 
 ## Version 1.9 — saved templates
 The Template Library stores explicitly named design templates in browser localStorage (up to 30). Templates contain their name, selected card identifiers/order, theme, typography, spacing, colors, export layouts and statistic source identifiers. They do not contain imported reading records, calculated values, book titles or session-only custom heading text. Names are user-entered and can contain personal details; they are stored locally and included when a template is exported. Review names before sharing. Imported templates are validated and only supported design fields are retained. Delete individual templates in the library or clear site storage to remove all of them. Clearing the imported reading data or reloading does not delete templates. No server synchronization is provided.
+
+## Version 1.10 — interface preferences and import processing
+Language (English or Spanish navigation preview) and motion preferences are saved locally. The import worker processes files on the device and returns records to the main application in memory. No backup is written to browser storage by the worker. The service worker only caches public shell assets, including scripts and CSS. No personal data is included in the supplied regression tests.

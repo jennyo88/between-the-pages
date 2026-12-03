@@ -1,3 +1,14 @@
+## v1.10 — Refinement & Accessibility
+
+- Reorganized setup shortcuts, preset order, persistent start action and presentation tools.
+- Added keyboard focus, current-card accessibility semantics, larger controls and motion preference.
+- Added optional Spanish navigation preview (not full translation of cards or exports).
+- Separated styles and JavaScript into assets; updated PWA precache for all assets.
+- Added dedicated local import worker with fallback, guarded decompression, validated record normalization, and recovery after failed replacement import.
+- Reduced repeated note and timer scans and deferred closed-panel rendering.
+- Added dependency-free synthetic core regression tests, including 20,000 records.
+- Retained the v1.9 template format, graphic renderer, export engine and 2–25 card limit.
+
 ## v1.9 — Template Library
 
 - Save up to 30 named reusable designs with exact card selection and order, theme, custom palette, typography, spacing, export layouts and custom statistic sources.

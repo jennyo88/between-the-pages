@@ -1,6 +1,19 @@
-# Between the Pages — v1.9: Template Library
+# Between the Pages — v1.10: Refinement & Accessibility
 
 A reusable design library for your Bookmory reading recap. All six themes, the Graphic Edition visual renderer, Smart Wrapped, Reading DNA, annual poster, and 2–25 card limit remain in place.
+
+## Version 1.10
+
+- Personalize with quick links to Cards, Themes, Templates, Design Studio and Insights; presets appear before the checklist and the start button remains reachable. The presentation toolbar has a compact More tools menu and a direct Export button.
+- Keyboard focus indicators, labeled controls, current-card semantics, larger interactive targets, reduced-motion preference and system reduced-motion support. Spanish navigation preview is optional; card narratives, analytics details and exported content remain English. The browser remembers language and motion preferences locally.
+- The application is separated into HTML, stylesheet, shared data core, main application, UI refinement module and an import worker. The service worker precaches all of these files. Background parsing uses a dedicated worker where supported, with a local main-thread fallback. No network processing of the backup.
+- File-size and archive-expansion checks, defensive record normalization, unknown/invalid ratings treated as unrated, recovery of the previously loaded data after a failed import. Select a `.db` extracted from a copy if your browser cannot decompress ZIP backups.
+- Indexed note lookups, a single-pass hour histogram and deferred rendering of closed design/analytics panels reduce avoidable work. The 25-card maximum, six themes, graphic-led rendering, template schema and export choices remain unchanged.
+- For maintainers: run `node tests/core.test.cjs` (Node 20+) to check synthetic counts, durations, pages, ratings, dates, malformed input and 20,000-record normalization. These tests contain no personal library.
+
+**Deployment:** Upload the entire release, including `assets/`, `sw.js`, `index.html`, `manifest.webmanifest`, `icons/` and the documentation. Replacing `index.html` alone will not work in v1.10. Use the installed app's Check for updates and Update now controls after deployment. The service worker cache version is 1.10.
+
+**Verification:** Mobile-sized Chromium with injected application document and simulated storage passed demo, saved preferences, navigation, templates, 25-card generation, personal backup regression, invalid-file recovery, story PNG, poster PNG, standard EPUB, Kobo EPUB, HTML and JSON exports. The injected test uses the local fallback importer; direct URL navigation is blocked in the test environment. Actual worker startup, live service worker installation/offline reopening, Safari and physical Kobo rendering remain unverified. Additional regression checks passed for square PNG, bulk ZIP (25 correctly sized PNGs) and 25-page PDF. Accessibility changes are not a formal conformance audit.
 
 ## Use the library
 
@@ -25,9 +38,9 @@ The library stores no backup, book titles, ratings, calculated values or custom 
 
 ## Deployment
 
-Upload the complete release contents to the existing GitHub Pages repository root, including `index.html`, `sw.js`, `manifest.webmanifest`, `icons/`, and documentation. The service worker release is 1.9; use Check for updates / Update now in an installed app after deployment. No server or new dependencies are required. Browser storage may be cleared or evicted; keep exported copies of valuable templates.
+Upload the complete release contents to the existing GitHub Pages repository root, including `index.html`, `sw.js`, `manifest.webmanifest`, `icons/`, and documentation. The service worker release is 1.10; use Check for updates / Update now in an installed app after deployment. No server or new dependencies are required. Browser storage may be cleared or evicted; keep exported copies of valuable templates.
 
-## Verification
+## Earlier v1.9 verification
 
 Chromium functional tests use an injected application document and simulated localStorage because the test environment blocks navigation to the local test origin. Verified all six curated presets, saving, updating, renaming, duplication, deletion, JSON download/import, validation, restored storage, and applying a 25-card template to a real backup. Live PWA installation, Safari and physical Kobo rendering remain unverified.
 
