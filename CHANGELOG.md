@@ -1,3 +1,11 @@
+## v1.9 — Template Library
+
+- Save up to 30 named reusable designs with exact card selection and order, theme, custom palette, typography, spacing, export layouts and custom statistic sources.
+- Apply, rename, update, duplicate, delete, and export saved templates; import schema-validated JSON designs with duplicate-safe names.
+- Six curated collections for manga, romance, fantasy, audiobooks, Kobo and social stories.
+- Template files use an allowlisted schema and do not store reading history or session-only headings; names are explicitly included.
+- Preserves Graphic Edition graphics, Smart Wrapped, flexible 2–25 card selection, existing export engine, Bookmory file picker, and PWA shell; increments service worker release to 1.9.
+
 ## v1.8.1 — Graphic-led cards
 
 - Shared vector illustrations and real-data graphics for on-screen cards and illustrated exports.

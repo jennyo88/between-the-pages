@@ -1,3 +1,38 @@
+# Between the Pages — v1.9: Template Library
+
+A reusable design library for your Bookmory reading recap. All six themes, the Graphic Edition visual renderer, Smart Wrapped, Reading DNA, annual poster, and 2–25 card limit remain in place.
+
+## Use the library
+
+1. Import your Bookmory backup or start the fictional demo.
+2. Open Personalize → Template Library (or Templates in the presentation toolbar).
+3. Choose one of the six curated designs, or customize your card choices and Design Studio settings.
+4. Enter a name and select Save current design. Up to 30 named templates are stored locally in this browser. Apply, Update, Rename, Duplicate, Export JSON or Delete from each saved tile. Update and Delete require confirmation.
+5. Import a `.template.json` file to add a shared design to your library. Import does not automatically apply it. Duplicate names receive a numbered suffix. Files must use the supported schema and pass field validation; the current design remains unchanged if an import fails.
+
+Templates preserve the exact selected card IDs and order, theme, custom palette, font weight, spacing, Story/PDF and Kobo layouts, and custom statistic sources. Smart Wrapped recommendations are saved as their current selection, not as a rule. The opening and Reading DNA finale are always included. Applying a saved design recalculates the values using the currently selected edition and backup. Curated genre collections are design presets, not genre filters or guarantees that every metric is available. They may include cards with missing data. Use Smart Wrapped instead to select based on data availability.
+
+The library stores no backup, book titles, ratings, calculated values or custom headings. Custom headings remain session-only; applying a template preserves existing session headings after confirmation. Template names are user-entered and included in JSON downloads, so avoid personal details in names you share. JSON import/export uses the `between-the-pages-design` format, schema 1; reading-statistics JSON is a separate format. Export templates as backups before clearing browser storage. Templates do not synchronize across devices. Import JSON to move designs to another device.
+
+## Curated designs
+
+- Manga & graphic novels — 18 cards, Wrapped, airy spacing.
+- Romance reader — 20 cards, Literary Journal.
+- Fantasy worlds — 20 cards, Midnight Reader.
+- Audiobook listener — 17 cards, Vintage Library, airy spacing. Logged time is not necessarily audiobook-only listening time.
+- Kobo keepsake — 20 cards, E-Ink, larger Kobo typography, airy spacing.
+- Social stories — 12 cards, Wrapped, extra bold, larger story typography, airy spacing.
+
+## Deployment
+
+Upload the complete release contents to the existing GitHub Pages repository root, including `index.html`, `sw.js`, `manifest.webmanifest`, `icons/`, and documentation. The service worker release is 1.9; use Check for updates / Update now in an installed app after deployment. No server or new dependencies are required. Browser storage may be cleared or evicted; keep exported copies of valuable templates.
+
+## Verification
+
+Chromium functional tests use an injected application document and simulated localStorage because the test environment blocks navigation to the local test origin. Verified all six curated presets, saving, updating, renaming, duplication, deletion, JSON download/import, validation, restored storage, and applying a 25-card template to a real backup. Live PWA installation, Safari and physical Kobo rendering remain unverified.
+
+## Earlier releases
+
 ## v1.8.1 — Graphic-led cards
 
 - Shared vector illustrations and real-data graphics for on-screen cards and illustrated exports.
