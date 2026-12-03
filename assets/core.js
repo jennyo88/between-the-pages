@@ -37,9 +37,11 @@ const genreFamilies={
  'Biography & memoir':['biography','memoir','biographymemoir','autobiography'], 'History':['history'], 'True crime':['truecrime'], 'Poetry':['poetry'], 'Nonfiction':['nonfiction']
 };
 const genreMap=new Map();for(const [family,aliases] of Object.entries(genreFamilies))for(const a of aliases){let k=tagKey(a);genreMap.set(k,[...(genreMap.get(k)||[]),family]);}
-const genres=b=>[...new Set(tags(b).flatMap(t=>genreMap.get(tagKey(t))||[]))];
+const reviewTagRules=new WeakMap(); // session-scoped by book object; never serialized
+const reviewRule=(b,t)=>reviewTagRules.get(b)?.get(tagKey(t));
+const genres=b=>[...new Set(tags(b).flatMap(t=>{let rule=reviewRule(b,t);return rule===undefined?(genreMap.get(tagKey(t))||[]):rule.startsWith('genre:')?[rule.slice(6)]:[]}))];
 const tropeLabels={'enemiestolovers':'Enemies to lovers','friendstolovers':'Friends to lovers','forcedproximity':'Forced proximity','whychoose':'Why choose','slowburn':'Slow burn','secondchance':'Second chance','secondchanceromance':'Second chance','agegap':'Age gap','fakedating':'Fake dating','marriageofconvenience':'Marriage of convenience','foundfamily':'Found family','forbiddenromance':'Forbidden romance'};
-const tropes=b=>[...new Set(tags(b).map(t=>tropeLabels[tagKey(t)]).filter(Boolean))];
+const tropes=b=>[...new Set(tags(b).map(t=>{let rule=reviewRule(b,t);return rule===undefined?tropeLabels[tagKey(t)]:rule.startsWith('trope:')?rule.slice(6):null}).filter(Boolean))];
 const displayTag=t=>String(t).replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2');
 
 // Editorial categories and displays. Unknown values are not inferred.
