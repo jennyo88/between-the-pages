@@ -27,3 +27,9 @@ Version 1.0.1 relaxes letter spacing, reduces heavy headline weights, and increa
 ## Balanced typography — v1.0.2
 
 Restores some headline and statistic weight while preserving the readable letter spacing, line heights, and wrapping of v1.0.1. PNG exports use corresponding heavier weights. Actual weight rendering depends on the system font.
+
+## Version 1.1 — Guided experience
+
+A responsive landing page with illustrative (fictional) sample cards, a dedicated local backup import screen, a personalization stage with edition and 20-card selection, and a distraction-free presentation with keyboard, swipe and optional browser fullscreen. Export controls are tucked into Save & explore. Existing calculations, balanced typography, PNG and summary exports remain. The interactive fictional demo, theme selection and new export formats are future releases. PNGs retain the existing 1080 × 3000 tall-card format.
+
+Upgrade an existing deployment by replacing index.html and README.md.
