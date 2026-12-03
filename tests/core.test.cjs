@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm'), path=require('node:path');
 const core=fs.readFileSync(path.join(__dirname,'../assets/core.js'),'utf8');
 const ctx=vm.createContext({console,TextDecoder,TextEncoder,Blob,Response,DecompressionStream,Date,Intl,Uint8Array,DataView,Map,Set,performance});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets/reading-model.js'),'utf8'),ctx);
 vm.runInContext(core,ctx);
 vm.runInContext(`
 const fixtureDate=Date.UTC(2025,0,2,12);

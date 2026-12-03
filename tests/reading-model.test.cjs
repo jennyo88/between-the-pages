@@ -1,0 +1,19 @@
+// Fictional fixture; no personal reading records are bundled with this project.
+const assert=require('node:assert/strict');
+const M=require('../assets/reading-model.js');
+const t=Date.UTC(2026,0,5,12), u=t+86400000;
+const timer=(created=t)=>({created_at:created,read_started_at:t,elapsed_sec:1800});
+const rows=[['collections','c',{name:'Favorites'}],['series','s',{name:'An imaginary series'}],['books','A',{title:'Imaginary A',author:'Fictional author',tags:'#Romance #Manga #Romance',collection_keys:['c','missing'],series_memberships:{s:true},reads:[{nth:1,status:'DONE',start:t,end:u,star:5,book_type:'audioBook',book_types:['audioBook','eBook'],page_type:'PAGE',page:100,total_page:100,read_timer_list:[timer()]},{nth:2,status:'READING',start:u,end:0,star:0,book_type:'eBook',read_timer_list:[]}]}],['books','B',{title:'Imaginary B',reads:[{nth:1,status:'DONE',star:9,total_page:200,page_type:'PAGE',read_timer_list:[{read_started_at:0,elapsed_sec:-1}]}]}],['notes','n',{bid:'A',read_nth:1,created_at:t,content_quill:[{insert:'Private example'}]}],['streak_caches','2026-01-05',{bids:['A']}],['yearly_goal','2026',{year:2026,goal:10}]];
+const raw=JSON.stringify(rows), a=M.fromBookmory(rows),c=M.coverage(a);assert.equal(JSON.stringify(rows),raw);
+assert.equal(a.books.length,2);assert.equal(a.readings.length,3);assert.equal(a.sessions.length,2);assert.equal(a.notes[0].readingId,a.readings[0].id);
+assert.equal(a.readings[1].endedAtMs,null);assert.equal(a.readings[1].rating,null);assert.equal(a.readings[2].rating,null);assert.equal(a.sessions[1].durationSeconds,null);assert.equal(a.sessions[1].startedAtMs,null);
+assert.equal(a.readings[0].primaryFormat,'audiobook');assert.deepEqual(a.readings[0].formats,['audiobook','ebook']);assert.deepEqual(a.books[0].tags,['Romance','Manga']);
+assert.equal(c.completionDates.state,'partial');assert.equal(c.ratings.available,1);assert.equal(c.loggedSeconds,1800);assert.equal(c.actualPagesRead,null);assert.equal(c.sessions.available,1);assert.ok(a.quality.warningCount>0);
+assert.equal(M.fieldSource(a,'books',a.books[0],'authors').field,'author');assert.equal(M.fieldSource(a,'readings',a.readings[0],'rating').field,'star');assert.equal(M.fieldSource(a,'books',a.books[1],'authors'),null);
+const bRows=structuredClone(rows);const book=bRows.find(x=>x[1]==='A')[2];book.reads[1].status='DONE';book.reads[1].end=u+86400000;book.reads[0].read_timer_list.push(timer(u));book.reads.reverse();bRows.reverse();const b=M.fromBookmory(bRows),d=M.compare(b,a);
+assert.equal(d.readings.changed,1);assert.equal(d.readings.added,0);assert.equal(d.readings.removed,0);assert.equal(d.sessions.added,1);assert.equal(d.books.changed,0);assert.equal(d.notes.changed,0);
+const exportData=M.portable(a);assert.equal(exportData.notes[0].text,null);assert.equal(a.notes[0].text,'Private example');assert.equal(exportData.exportOptions.importSupported,false);assert.equal(M.portable(a,{includeNoteText:true}).notes[0].text,'Private example');
+assert.throws(()=>M.compare(a,M.fromBookmory(rows,{sourceKind:'demo'})),/Different source/);assert.throws(()=>M.validate({...a,version:2}),/Unsupported/);assert.throws(()=>M.validate({...a,readings:[{...a.readings[0],bookId:'unknown'}]}),/Invalid reading/);assert.throws(()=>M.fromBookmory([...rows,rows[2]]),/Duplicate book/);
+const noTimers=M.fromBookmory([['books','X',{title:'No time data',reads:[{status:'DONE',nth:1,star:0}]}]]);assert.equal(M.coverage(noTimers).loggedSeconds,null);assert.equal(M.coverage(noTimers).sessions.state,'no-records');
+const fallback=M.fromBookmory([['books','X',{reads:[{status:'DONE'},{status:'DONE'}]}]]);assert.notEqual(fallback.readings[0].id,fallback.readings[1].id);assert.equal(fallback.readings[0].source.identity,'ordinal');
+console.log('PASS: source IDs, reorder-safe identity, rereads, missing values, independent formats/tags, coverage, provenance, validation, note privacy, same-library comparison and invalid references.');

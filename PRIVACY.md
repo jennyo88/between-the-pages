@@ -19,3 +19,7 @@ Remote cover retrieval is off by default and requires explicit session permissio
 ## Exports
 
 Generated files are local downloads. Wrapped exports can contain reading statistics and prepared covers. The Almanac may include the entire selected edition's book list and optional private notes/reflection; these are off by default. Archive JSON contains the saved PDF and summary data, not merely a design template. Review all personal exports before sharing. Archive imports are treated as downloadable PDFs, not executed inside the application. The fictional demo is synthetic and is labelled as such.
+
+## v1.16 normalized model
+
+The reading model is created in memory from the imported backup and is not automatically saved. Data Review can display source-linked validation warnings. A confirmed normalized JSON export contains private book metadata, reading events, timer durations and dates, source identifiers, cover references, and note metadata, but not note text or embedded image bytes. The JSON is not a backup-restore format. Review it before sharing. Comparison is intended only for two snapshots of your own same-source library; it does not merge them.

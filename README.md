@@ -1,3 +1,19 @@
+# Between the Pages — v1.16 · Data Foundation
+
+Deploy the complete ZIP contents in one commit, preserving directories. The existing 20-card Wrapped, twelve themes, Insights, Literary Almanac, Cover Library, Time Capsule and optional local storage controls remain available.
+
+## What changed
+
+- Versioned, source-independent schema with separate book entries, readings, timer sessions, tags, series, collections, goals, notes and activity dates.
+- Bookmory adapter plus validation and compatibility projection used by both worker and main-thread imports. Stable source IDs where supported; fallback identities flagged.
+- **Data Review → Reading data model** shows lifetime record counts, metric coverage and validation warnings. Compare two backups from the same library to inspect changes to readings and sessions, not only book entries.
+- Optional developer JSON export of normalized data: private, excludes note text and image bytes; not yet importable. No new automatic storage or external requests.
+- See `DATA-MODEL.md` for the schema, missing-data semantics and adapter contract. Goodreads/StoryGraph/Kobo/KOReader import and cross-source merging are not implemented yet.
+
+Run `node tests/reading-model.test.cjs`, `node tests/core.test.cjs`, `node tests/insights.test.cjs` and `node tests/library.test.cjs`. Regression checks used two private Bookmory backups and fictional fixtures, with no personal data in this ZIP. Browser tests use an injected Chromium document because deployed-site navigation is blocked in the test environment. Native Safari/PWA, physical Kobo and full localization still need stabilization.
+
+---
+
 # Between the Pages — v1.15 (cumulative release)
 
 Upload the **entire ZIP contents** to the existing GitHub Pages repository, preserving the directory structure and replacing the old application files. Deploy in one commit. No external libraries, backend or accounts are required. The original Wrapped remains capped at 20 cards.

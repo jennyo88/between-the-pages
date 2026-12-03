@@ -1,3 +1,11 @@
+# v1.16 — Data Foundation
+
+- Add canonical schema v1, Bookmory adapter, field provenance, scoped record IDs and relational validation. Preserve the existing Bookmory-facing analytics through a compatibility projection.
+- Separate book entries, reading attempts, timer sessions, tags, series, collections, notes, goals and activity dates. Preserve unknowns, native length units and recorded timezone metadata.
+- Data Review includes lifetime counts, data coverage, warnings and same-library normalized record comparisons. Add explicit private normalized JSON download (note text and image bytes excluded, not an import format).
+- New schema fixture tests; keep existing regression suites and 20-card limit. Update service worker cache to 1.16.
+- Other source adapters, cross-platform matching, date-only precision, complete Spanish localization and native-device verification remain future work.
+
 # v1.15 — cumulative literary companion release
 
 - **1.11.1:** Opt-in correction profile persistence and validated JSON exchange; compare backups using stable book IDs and relevant metadata/reading changes.
