@@ -10,7 +10,7 @@ For an existing user site, put the files in a `between-the-pages` subfolder of i
 
 ## Privacy
 
-No personal reading data is embedded. Files are processed in memory by the browser, and there is no server upload, analytics or storage of imported backups. Clearing data or reloading discards the imported data. Optional online covers are off by default and make external HTTPS image requests when enabled. GitHub Pages itself is hosted by GitHub. A content security policy blocks script network requests.
+No personal reading data is embedded. Files are processed in memory by the browser, and there is no server upload, analytics or storage of imported backups. Clearing data or reloading discards the imported data. Optional online covers are off by default and make external HTTPS image requests when enabled. GitHub Pages itself is hosted by GitHub. A content security policy blocks application-script network requests. The service worker fetches and caches only public application shell files.
 
 Never commit real backups, exported private reading data, or personal EPUB files unless you deliberately want them public. The included gitignore is a convenience, not a security guarantee.
 
@@ -42,7 +42,7 @@ To update GitHub Pages, replace `index.html`, `README.md` and `CHANGELOG.md`. No
 
 ## Version 1.3 — Visual identity
 
-Choose Wrapped, Dark Academia, Literary Journal, Midnight Reader, Vintage Library or E-Ink during personalization. Each theme has a coordinated set of card palettes and decorative treatment. Change the theme while presenting without resetting your card or edition. Show all cards and 1080 × 1920 PNG exports use the selected colors; exported filenames include the theme. The E-Ink style is a light, high-contrast palette, not an EPUB export. The theme remains selected until the page is reloaded; no preferences or data are stored.
+Choose Wrapped, Dark Academia, Literary Journal, Midnight Reader, Vintage Library or E-Ink during personalization. Each theme has a coordinated set of card palettes and decorative treatment. Change the theme while presenting without resetting your card or edition. Show all cards and 1080 × 1920 PNG exports use the selected colors; exported filenames include the theme. The E-Ink style is a light, high-contrast palette, not an EPUB export. In v1.3 the theme was session-only; v1.5 remembers only the theme preference locally.
 
 Replace index.html, README.md and CHANGELOG.md to upgrade. No dependencies or server changes.
 
@@ -66,3 +66,17 @@ The Kobo export is designed for the Clara Colour's display proportions. Copy the
 Rendering uses browser system fonts; appearance can vary by platform. Image exports fit their content to the target dimensions; dense cards can use smaller text. Tested using Chromium with a mobile viewport, demo exports in all eight formats, and a Kobo export of the original 938-book test backup. EPUB archives, XML, spine counts and image dimensions were checked; PDF page counts and rendering were verified. Physical Kobo rendering, Safari, and live GitHub Pages deployment have not been tested. No real backup or personal export is distributed in this package.
 
 To upgrade, replace `index.html`, `README.md` and `CHANGELOG.md`. No backend or new dependency required.
+
+## Version 1.5 — Installable PWA
+
+Upload **all** files in this release (including the `icons/` folder, `manifest.webmanifest`, `sw.js`, and `index.html`) to the same GitHub Pages directory. Use HTTPS. Relative paths support project sites such as `/between-the-pages/` and a dedicated subfolder on a user site. No build step. The service worker does not control other paths outside its scope.
+
+1. Open the live site online and wait for **Offline ready · App cached**.
+2. On iPhone/iPad, use Safari → Share → Add to Home Screen (enable Open as Web App if shown). On Android/Chromium, use the install button when offered or the browser menu. On desktop, use Chrome/Edge install or Safari Add to Dock when available.
+3. Reopen the app offline; import a backup already saved to your device or explore the demo. Exports run offline. Optional external book covers require internet.
+
+Only public application files are cached. Only the chosen theme ID is stored in localStorage; imported backups, reading results and exports are not stored by the app in persistent storage or service-worker caches. Reloading clears imported data. Browser-managed caches and preferences can be evicted or removed. Exports saved by the user remain in their chosen download location.
+
+Updates: keep `sw.js` at the same URL; bump its `RELEASE` constant on every release changing cached assets. New workers precache the new shell and wait until existing windows close or the user chooses Update now. The update prompt warns about losing in-memory reading data and blocks an update while an export is running. Other open tabs are not forcibly reloaded. Check for updates from the welcome screen, or let the app check on return to the foreground. GitHub Pages propagation can take time; deploy all files in one commit.
+
+Local testing: run `python3 -m http.server 8000` from the release directory and visit `http://localhost:8000/`. Opening index.html from Finder does not enable service workers. Real-device installation and live deployment require testing on the target browser.

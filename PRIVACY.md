@@ -1,0 +1,3 @@
+# Privacy
+
+Between the Pages processes reading backups locally in memory. No analytics, accounts, tracking, or backup upload endpoints are included. The service worker caches only the public website shell; a localStorage entry remembers the selected visual theme. Reloading or clearing data discards imported reading history. Browser storage can be cleared in browser settings. Optional online covers contact their image host only when explicitly enabled, and are not cached by this app. Exports may contain personal reading information; review before sharing. GitHub Pages hosts the public files and may process routine hosting request data under its own privacy policy.

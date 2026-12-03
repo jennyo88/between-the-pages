@@ -1,3 +1,11 @@
+# v1.5 — Installable app
+
+- Add web app manifest, app icons including maskable and Apple touch variants, standalone launch and platform-specific installation help.
+- Cache only the public app shell via a scoped, versioned service worker; offline import, demo and exports remain local.
+- Remember selected visual theme in browser localStorage, not the backup or generated statistics.
+- Show offline readiness and optional update notifications; ask before reloading imported data, defer updates during exports.
+- Keep v1.4 calculation and export engine unchanged.
+
 # v1.4 — Export center
 
 - Add standard reflowable EPUB and illustrated Kobo fixed-layout EPUB exports.
