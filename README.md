@@ -1,4 +1,9 @@
-# Between the Pages — v1.6
+# Between the Pages — v1.7
+
+## Advanced analytics (v1.7)
+Open **Advanced analytics** in Personalize, or **Analytics** during a presentation. Twelve optional cards cover five-year history, like-for-like growth, tag and rating evolution, returning authors, rereads, coauthors, tag pairs, length versus rating, activity gaps, weekday/weekend time, and started-versus-finished cohorts. The overview shows every insight without modifying the presentation. The analytics preset selects 18 middle cards; the opening and personality cards remain fixed. The original default selection is unchanged. Each optional card is compatible with the existing themes, designer and exports.
+
+Comparisons use matched calendar intervals (current partial periods stop at the browser's current date), not a full previous year for a partial current year. Historical records are limited to the selected edition's end. Tag memberships overlap; rating changes require at least three ratings per interval; missing history is not treated as zero. Rereads use the same Bookmory entry ID and earlier finish dates. Activity gaps are gaps in recorded activity only. Started-versus-finished is a dated cohort, not an estimate of eventual completion. See each card's methodology. No new personal information is stored or transmitted. Deploy all files together, including the updated service worker.
 
 ## Design studio
 Open **Customize → Design studio** or use the **Design studio** button during a presentation. Choose typography, spacing, custom colors, and independent Story/PDF and Kobo layout presets. Use the actual export preview to check dense cards. Arrange the 18 middle cards using drag and drop or up/down buttons; the opening and personality cards stay fixed. Configure up to three custom statistics cards, each combining up to three existing computed card statistics, and include them in your selection of 18 middle cards. Edit any selected card heading; headings are session-only. The opening and ending count toward exactly 20 cards.

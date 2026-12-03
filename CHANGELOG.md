@@ -1,3 +1,11 @@
+# v1.7 — Advanced reading analytics
+
+- Twelve optional analytics cards and an independent overview with calculation notes.
+- One-click analytics preset retaining exactly 20 cards.
+- Matched-period historical comparisons; sparse data shown explicitly.
+- Existing v1.6 design studio, file picker, themes, exports, and privacy behavior retained.
+- Service worker cache release 1.7.
+
 # v1.6 — Design studio
 
 - Custom colors with contrast feedback, typography and spacing controls.
