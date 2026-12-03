@@ -80,3 +80,7 @@ Only public application files are cached. Only the chosen theme ID is stored in 
 Updates: keep `sw.js` at the same URL; bump its `RELEASE` constant on every release changing cached assets. New workers precache the new shell and wait until existing windows close or the user chooses Update now. The update prompt warns about losing in-memory reading data and blocks an update while an export is running. Other open tabs are not forcibly reloaded. Check for updates from the welcome screen, or let the app check on return to the foreground. GitHub Pages propagation can take time; deploy all files in one commit.
 
 Local testing: run `python3 -m http.server 8000` from the release directory and visit `http://localhost:8000/`. Opening index.html from Finder does not enable service workers. Real-device installation and live deployment require testing on the target browser.
+
+## v1.5.1 — Backup file picker
+
+The file chooser no longer filters by extension. Select your original `.bookmory` backup without renaming it; unsupported files are rejected by the existing importer. Deploy both `index.html` and `sw.js` together. Existing installations can use Check for updates and Update now to activate the new cache.

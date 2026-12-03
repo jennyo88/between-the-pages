@@ -1,3 +1,8 @@
+# v1.5.1 — Backup file picker hotfix
+
+- Remove the native file-type filter to allow selection of custom .bookmory extensions, including on Apple file pickers. Existing size and database validation remain in place.
+- Bump the service-worker cache version so installed apps can receive the fix.
+
 # v1.5 — Installable app
 
 - Add web app manifest, app icons including maskable and Apple touch variants, standalone launch and platform-specific installation help.
