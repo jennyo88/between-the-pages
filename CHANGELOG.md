@@ -1,3 +1,11 @@
+# v1.4 — Export center
+
+- Add standard reflowable EPUB and illustrated Kobo fixed-layout EPUB exports.
+- Add 20-page US Letter PDF, all-card PNG ZIP, square PNG summary, standalone HTML and selected-card JSON.
+- Replace story image renderer with a dimension-aware, theme-aware layout including activity and hour charts.
+- Preserve existing import, demo, navigation, themes, 20-card selection and text summary.
+- All export formats are generated locally; no database or personal exports included.
+
 # Changelog
 
 ## 1.3
