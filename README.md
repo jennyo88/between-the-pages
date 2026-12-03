@@ -1,3 +1,10 @@
+## v1.8.1 — Graphic-led cards
+
+- Shared vector illustrations and real-data graphics for on-screen cards and illustrated exports.
+- Ranking bars, matching-period comparisons, radial session clock, activity calendar and percentage rings.
+- Compact metric tiles and expandable methodology. Full statistics remain available in text exports.
+- All existing themes, 25-card maximum and backup handling retained.
+
 # Between the Pages — v1.8: Curated cards
 
 Choose **Essentials (12)**, **Classic (20)** or **Extended (25)**, or freely select 2–25 total cards. Opening and personality are fixed. The 23 standard middle-card choices are grouped by subject, with three optional custom cards. At the cap, deselect a card before choosing another. All exports follow the actual selected count. Related growth, activity gaps, weekend reading, author discovery, rereads, completion cohorts and rating trends have been consolidated; redundant or specialist insights remain in grouped Advanced Analytics and as custom statistic sources. Detailed raw measures retain their original definitions. Design settings continue to be saved locally, not personal data. Deploy the entire package, including the updated service worker.

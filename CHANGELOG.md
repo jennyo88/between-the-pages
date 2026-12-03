@@ -1,3 +1,10 @@
+## v1.8.1 — Graphic-led cards
+
+- Shared vector illustrations and real-data graphics for on-screen cards and illustrated exports.
+- Ranking bars, matching-period comparisons, radial session clock, activity calendar and percentage rings.
+- Compact metric tiles and expandable methodology. Full statistics remain available in text exports.
+- All existing themes, 25-card maximum and backup handling retained.
+
 # v1.8 — Storytelling update
 
 - Smart Wrapped: data-aware selection, flexible up to 25.
