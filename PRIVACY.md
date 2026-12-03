@@ -16,3 +16,7 @@ Language (English or Spanish navigation preview) and motion preferences are save
 
 ## Version 1.10.1 — cover artwork
 Cover mode, quality, missing-cover behavior and generative-art preference are stored locally. Remote permission and optional ISBN lookups are session-only and reset for a new backup. When enabled, the browser contacts original image URLs and optionally Open Library with the book ISBN; image hosts can observe those requests, your IP address and ordinary request metadata. Requests omit credentials and referrers. The backup itself is never uploaded. Local covers, manual attachments, decoded images and downloaded covers are stored in memory only by the application; the service worker does not cache them. Exports may embed cover artwork and personal reading information. Review them before sharing, and respect any copyright restrictions. Template exports do not include images or reading history.
+
+## Reading Insights (v1.11)
+
+Dashboard filters, inspected records, duplicate flags, tag classifications and user overrides are processed in memory only. Overrides change the app's interpretation of tags during the current imported session; they do not edit the original backup and are not persisted or transferred to design templates. Data Review does not make network requests to validate cover URLs. The existing opt-in cover retrieval policy is unchanged.

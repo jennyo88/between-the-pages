@@ -1,3 +1,17 @@
+# v1.11 — Reading Insights
+
+This release adds a dedicated, interactive Insights workspace without changing the Gallery Edition card layouts or 20-card limit.
+
+- Open **Insights** during personalization, or **More tools → Analytics** during Wrapped. Import a backup or start the fictional demo first.
+- Filter independently by year, month, custom dates, genre, author, series, format or title/author text. Wrapped's edition and selected cards are not changed by dashboard filters.
+- Overview, Books, Authors, Series, Genres, Ratings, Habits and Data Review tabs. Click a statistic or ranking to inspect contributing records. Lists are paginated. Rankings show up to 24 groups; monthly overview shows the latest 24 recorded months in the selected interval.
+- Finishes use completion dates; abandoned reads use abandonment dates; logged time uses timer start dates. Session totals include sessions for unfinished books. Unfiltered activity includes streak-cache dates; metadata-filtered activity uses matching timer dates only. Ratings exclude unrated reads. Genre families overlap; coauthors receive individual credit.
+- Data Review checks the entire imported backup, regardless of dashboard filters: missing dates, ratings, lengths and formats; reversed dates; possible duplicate title/author groups; missing cover references; and searchable recorded tag classifications. Duplicate flags are suggestions only, not deletions or proof of duplicates. Cover reference checks do not validate live images.
+- Tag overrides are scoped to the imported library in memory, affect both Wrapped and Insights, and reset on a new import or page reload. Existing automatic multi-family mapping can be restored; a manual genre/trope override assigns a single chosen family. Non-genre/trope classifications are excluded from those rankings. Original backup remains unchanged. No reading data, overrides or dashboard filters are stored in localStorage or sent to a server.
+- Existing advanced analytics remain accessible under a separately labeled, unfiltered Wrapped-edition section. Full import comparison, persistent override profiles and live cover validation are not included yet.
+- Deploy all files together; service worker cache version 1.11 includes the new assets/insights.js module.
+- Run `node tests/core.test.cjs` and `node tests/insights.test.cjs` for synthetic regression tests. Browser test: injected application in mobile-sized Chromium with original backup, filter and record drilldown, tag overrides and reset, and all nine existing export paths; remote cover responses simulated. Native Safari, live GitHub Pages/PWA and physical Kobo behavior remain unverified.
+
 # v1.10.4 — Gallery Edition
 
 A full 20-card visual audit: proportional quarterly/monthly/yearly book-stack skyline (illustrative layers), open-book cover and literary bookplate finale, quieter framing, larger cover spotlights, balanced galleries, distinct author/series rankings and collection tabs, clearer trope lollipops, calendar aligned Monday–Sunday, goal ruler, same-day finish split, and explicit rating interval labels. Existing analytics, preferences, templates, cover defaults, PWA and 20-card maximum retained.
