@@ -1,6 +1,21 @@
-# Between the Pages — v1.10.1: The Illustrated Edition
+# Between the Pages — v1.10.2: The Editorial Update
 
-A reusable design library for your Bookmory reading recap. All six themes, the Graphic Edition visual renderer, Smart Wrapped, Reading DNA, annual poster, and 2–25 card limit remain in place.
+A privacy-first Bookmory reading recap with six themes, saved design templates, graphic-led artwork, optional covers, nine export choices and a **2–20 card limit**. Essentials selects 12; Classic selects 20; Smart selects up to 20 supported by the available data. Opening and personality are fixed. Three optional custom cards can replace standard cards, not increase the limit.
+
+## What changed
+
+- 20 standard cards in narrative order. Specialist historical comparisons, ratings by length, unexpected gems, rereads, completion cohorts, annotation counts, raw tags, and experimental DNA scores remain in Insights or the custom-statistic sources. The finale uses real reading totals instead of six arbitrary scores.
+- Genre families use an explicit alias dictionary. A read counts once per recognized family; cross-genre membership can still overlap. Medium, audience, format and trope tags do not enter genre rankings. Unknown tags are retained in original-tag analytics, not guessed. Genre evolution uses current recorded tags, not historical tag snapshots.
+- Format grouping uses one recorded format per completed read (ebook, audiobook, physical, other/unknown). The original labels remain in Insights. Tropes rank by frequency; average ratings display only when at least five finishes have ratings. The rating spectrum excludes unrated finishes and uses non-overlapping bins.
+- DNFs use abandonment records only; median progress uses known valid positions and lengths. The reading-start cohort is a separate dashboard insight. TBR wait uses the earliest recorded start of a finished book, not its finish date. Book length totals describe completed page-based books, not pages logged in timer sessions.
+- The longest-session cover matches the marathon hero. Author galleries use representatives from different authors and exclude books reserved for the top-series gallery. Missing cover settings remain Gallery / Optimized / Omit; remote fetching is opt-in.
+- Saved schema-1 templates are migrated on read/import: months maps to reading calendar, rating trends maps to rating spectrum, retired cards are dropped, duplicate mapped IDs are collapsed, and order is capped at 18 middle cards. Stored originals are not overwritten until template storage is next saved. Export a copy of important designs before updating.
+- Replace the six runtime files below together in one commit: `index.html`, `assets/app.js`, `assets/core.js`, `assets/refinement.js`, `manifest.webmanifest`, `sw.js`. The remaining runtime assets are unchanged from 1.10.1. Also replace this README, CHANGELOG and `tests/core.test.cjs` for current documentation and tests.
+- Run `node tests/core.test.cjs` to verify synthetic normalization, genre aliases, excluded tag types, tropes, format grouping and non-overlapping rating bins. Service-worker cache version 1.10.2.
+
+## Previous releases (historical notes)
+
+The following sections describe earlier versions and their original limits, not the current card maximum.
 
 ## Version 1.10.1 — The Illustrated Edition
 

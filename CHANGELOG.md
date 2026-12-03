@@ -1,3 +1,10 @@
+## v1.10.2 — The Editorial Update
+
+- Reduced the maximum from 25 to 20, with 12-card Essentials, 20-card Classic and evidence-aware Smart Wrapped. Grouped 20 standard cards in narrative order, retained three optional custom slots and migrated old saved templates.
+- Explicit genre-family and trope mappings, separate format groups and original-tag analytics; added rating distribution, minimum five ratings for ranked genre/length/month categories, and clearer labels.
+- Separated abandonment from completion cohorts, goals from annotations, series from rereads, and author ranking from discovery. Corrected TBR wait to entry-to-earliest-start and aligned marathon hero/cover. Kept detailed analytics in Insights; removed DNA scores from the finale and poster.
+- Preserved graphic artwork, local/optional remote covers, all themes, all export formats, PWA and Bookmory import. Updated service-worker cache and manifest. Added synthetic analytics regression assertions.
+
 ## v1.10.1 — The Illustrated Edition
 
 - Added optional offline-ready cover embedding for all visual exports, reflowable EPUB and self-contained HTML.
