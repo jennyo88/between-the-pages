@@ -39,3 +39,9 @@ Upgrade an existing deployment by replacing index.html and README.md.
 Visitors can open a fully interactive example without a backup. A deterministic, entirely fictional library contains 84 completions in 2025 and 52 in 2024, plus abandoned reads, sessions, tags, collections, series, notes and goals. The demo uses the same calculation engine as imports, supports all editions and card selection, and labels every card and export as fictional. It never loads online covers. Choose **Create my own Wrapped** to import a real backup; loading the demo over an imported backup requires confirmation. Reloading clears the current data.
 
 To update GitHub Pages, replace `index.html`, `README.md` and `CHANGELOG.md`. No new dependencies.
+
+## Version 1.3 — Visual identity
+
+Choose Wrapped, Dark Academia, Literary Journal, Midnight Reader, Vintage Library or E-Ink during personalization. Each theme has a coordinated set of card palettes and decorative treatment. Change the theme while presenting without resetting your card or edition. Show all cards and 1080 × 1920 PNG exports use the selected colors; exported filenames include the theme. The E-Ink style is a light, high-contrast palette, not an EPUB export. The theme remains selected until the page is reloaded; no preferences or data are stored.
+
+Replace index.html, README.md and CHANGELOG.md to upgrade. No dependencies or server changes.

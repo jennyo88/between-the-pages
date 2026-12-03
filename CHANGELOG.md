@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3
+- Six selectable visual themes with previews and palette swatches.
+- Instant theme switching during presentation without resetting navigation.
+- Theme-aware all-card view and story PNG colors, motifs and filenames.
+- Preserves typography, demo, 20-card selection, local importer and privacy.
+
 ## 1.2
 - Interactive fictional demo from the landing and import screens.
 - Two years of deterministic sample reading records use the regular calculation engine.
