@@ -59,3 +59,6 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 
 /* Editorial graphic update: graphics lead; quiet page furniture. */
 .slide:after{display:none}.slide .story-graphic{max-height:440px;margin:20px auto 14px}.slide .story-graphic.literary-art{max-height:270px}.slide .metrics>div{border:0;border-top:1px solid currentColor;border-radius:0;padding:10px 2px}.slide .hero{letter-spacing:.012em}.slide .cover-gallery img{max-height:200px}.slide .detail{opacity:.9}
+
+/* Gallery edition: quieter framing, stronger art and readable captions. */
+.slide .story-body .hero{margin:14px 0 9px;letter-spacing:.012em}.slide .story-body .lede{margin-bottom:10px}.slide .story-graphic{max-height:460px;margin:16px auto 14px}.slide .card-intro .story-graphic,.slide .card-final .story-graphic{max-height:255px}.slide .cover-gallery{gap:10px;margin:14px 0}.slide .cover-gallery figure{flex:0 1 calc(20% - 9px);max-width:115px;text-align:center}.slide .cover-gallery.single figure{flex-basis:58%;max-width:180px}.slide .cover-gallery.single img{max-height:255px}.slide .cover-gallery figcaption{font-size:10px;font-weight:700;line-height:1.25;margin-top:5px;overflow-wrap:anywhere}.slide .metrics>div{padding:9px 2px}.slide .detail{font-size:12px}.slide .card-books .story-graphic{max-height:330px}
