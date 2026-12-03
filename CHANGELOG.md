@@ -1,3 +1,9 @@
+# v1.10.3 — Graphic editorial polish
+
+- Shared graphics for rating distribution, calendar, same-day finishes, TBR timeline, goal progress and logged-time equivalents.
+- Larger shelf artwork, clearer author cover captions, quieter background and borderless metric rows.
+- Corrected incomplete goal label; retained maximum 20 cards.
+
 ## v1.10.2 — The Editorial Update
 
 - Reduced the maximum from 25 to 20, with 12-card Essentials, 20-card Classic and evidence-aware Smart Wrapped. Grouped 20 standard cards in narrative order, retained three optional custom slots and migrated old saved templates.

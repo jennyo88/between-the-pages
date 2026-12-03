@@ -1,3 +1,7 @@
+# Graphic editorial polish (v1.10.3)
+
+Update all files together. The 20-card limit, cover preferences, templates and export types remain unchanged.
+
 # Between the Pages — v1.10.2: The Editorial Update
 
 A privacy-first Bookmory reading recap with six themes, saved design templates, graphic-led artwork, optional covers, nine export choices and a **2–20 card limit**. Essentials selects 12; Classic selects 20; Smart selects up to 20 supported by the available data. Opening and personality are fixed. Three optional custom cards can replace standard cards, not increase the limit.
