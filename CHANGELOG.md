@@ -1,3 +1,13 @@
+# v2.0 — Beyond Bookmory
+
+- Header-detected Goodreads and StoryGraph CSV adapters and source-aware import summary.
+- Local CSV parser with quoted field support, ISBN validation and reading-model projection.
+- Dated versus undated completions, conservative rating attribution and source-specific data coverage.
+- Existing Quick Wrapped, cover retrieval, Insights and Almanac use the shared projection.
+- Updated welcome screen, import instructions, service worker and CSV regression tests.
+- No cross-source merge, fabricated timers, remote metadata enrichment or private dataset packaged.
+- Tested using fictional CSVs and latest private Bookmory backup in injected Chromium. Live CSV samples from actual user accounts and native-device testing remain pending.
+
 # v1.17.1 — Quick Wrapped
 
 - Add a prominent one-step backup picker that imports, selects the latest completion year, chooses supported cards, prepares covers and creates the PDF automatically.

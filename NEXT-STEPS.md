@@ -1,13 +1,10 @@
-# Development direction after v1.17
+# Development direction after v2.0
 
-The shared scope, missing-data policy and developer projection are in place. Bookmory is still the only production importer.
+| Version | Focus |
+| --- | --- |
+| 2.0.1 | Real exported CSV fixture verification, broader date grammar, accessibility, Safari and PWA stabilization. |
+| 2.1 | E-reader companion: verify KOReader and Kobo reading database schemas, read-only local adapters. |
+| 2.2 | Unified library: user-reviewed, reversible duplicate suggestions, explicit account/library identities, reconciliation without silent merges. |
+| 2.3 | Portable literary archive: opt-in vault and restore, privacy controls and quota handling. |
 
-| Release | Goal | Acceptance criteria |
-| --- | --- | --- |
-| 1.17.1 | Stabilization | Finish Spanish localization, accessibility review, Safari, PWA cache upgrades, IndexedDB and physical Kobo testing. Harden legacy advanced analytics for partial evidence. |
-| 2.0 | Beyond Bookmory | Verify real Goodreads CSV and StoryGraph exports, implement read-only adapters with source namespaces, preview coverage and unsupported metrics before accepting import, preserve date precision and record identity. Validate on anonymized fixtures. |
-| 2.1 | E-reader companion | Verify actual KOReader and Kobo data formats; implement read-only adapters. |
-| 2.2 | Unified library | User-reviewed, reversible duplicate suggestions and cross-source reconciliation; no silent merges. |
-| 2.3 | Literary archive | Versioned portable library vault and restore with explicit opt-in, privacy and quota controls. |
-
-Keep the Wrapped cap at 20 cards. Do not infer session time, actual pages read, or activity dates from a completion date alone. Obtain verified source fixtures before declaring support for other platforms.
+Prioritize 2.0.1 before combining reading sources. Current CSV support is based on public schema conventions and fictional fixtures, not actual reader-account exports. Do not infer timers from completion dates or merge by title/ISBN alone. Keep the Wrapped cap of 20 and the automatic Quick Wrapped workflow.
