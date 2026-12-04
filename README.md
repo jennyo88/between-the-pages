@@ -1,6 +1,6 @@
-# Between the Pages — v2.1 · Motion Edition
+# Between the Pages — v2.1.1 · Motion & Download Update
 
-**Animated Wrapped:** select Play my Wrapped after Quick Wrapped, or Play animated Wrapped from the standard presentation. The player uses your current cards, theme and prepared images, without generating new network requests. Playback defaults to 10 seconds per card; select 6 or 15 seconds, pause, navigate, restart, or close. Reduced-motion preferences disable transitions and start playback paused. All existing static exports are unchanged. Video export is not part of this release.
+**Animated Wrapped:** select Play my Wrapped after Quick Wrapped, or Play animated Wrapped from the standard presentation. The player uses your current cards, theme and prepared images, without generating new network requests. Playback defaults to 10 seconds per card; select 6 or 15 seconds, pause, navigate, restart, or close. Reduced-motion preferences disable transitions and start playback paused. Cards fit within both the width and height of the player by default. **Read full size** pauses playback and restores a scrollable card for larger text. **Create video** encodes a silent 720 × 1280 portrait video using the selected card duration and prepared covers. MP4 is preferred when supported; otherwise WebM is used. The recording uses crossfades between complete illustrated export cards, not the exact individual DOM animations. Keep the tab visible until the video is ready; closing the player, switching tabs or cancelling discards an incomplete video. Download the resulting file manually. All existing static exports are unchanged. Quick Wrapped prepares the PDF but never initiates a download.
 
 Quick start: see [USER-GUIDE.md](USER-GUIDE.md) for the current workflow, permissions, limitations and testing status.
 
@@ -15,7 +15,7 @@ Deploy the full ZIP contents at the GitHub Pages repository root in one commit. 
 ## Quick Wrapped: one-step report creation
 
 - On the welcome screen, choose **Choose backup & create report with covers** and select your Bookmory backup. Quick Wrapped automatically selects the latest year with dated completed reads (or Lifetime if no such year exists), uses the signature Wrapped theme, selects up to 20 supported cards, prepares featured covers and generates the illustrated PDF.
-- The browser attempts to download the PDF automatically. A retained **Download PDF** link appears as a fallback if the browser blocks automatic downloads. The link remains available during the session via Export.
+- (Updated in v2.1.1.) A retained **Download PDF** link appears when preparation finishes. The app never downloads the Quick Wrapped PDF automatically; the link remains available during the session via Export.
 - Cover permission is explicit: the online button allows requests to original HTTPS cover hosts and Open Library using available ISBNs. Unavailable covers are omitted. The **Create report without online requests** option keeps cover retrieval local-only.
 - After importing manually, Quick Wrapped is also available on the setup screen using your selected period. Quick mode resets the current session design to curated defaults without overwriting saved templates or stored preferences. All manual customization, themes and other export formats remain available.
 

@@ -1,3 +1,11 @@
+# v2.1.1 — Motion & Download Update
+
+- Fit entire animated cards to the available player width and height; recalculate on layout, content and viewport changes. Add a full-size reading mode and landscape controls.
+- Create downloadable silent 720 × 1280 portrait videos from the selected illustrated cards and already prepared covers, at the selected playback duration. Prefer MP4, fall back to WebM when available. The video uses crossfades rather than exact browser element animations.
+- Video recording remains local, provides progress and cancellation, and stops if the tab is hidden. Download only when requested.
+- Quick Wrapped prepares its PDF without triggering a download; the existing retained link becomes the primary save action.
+- Update the PWA shell cache to 2.1.1.
+
 # v2.1 — Motion Edition
 
 - Animated story player available from Quick Wrapped results and standard presentation.

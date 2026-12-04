@@ -117,3 +117,23 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 .motion-enter:not(.motion-still) .card-ratings .story-graphic rect[fill="var(--accent)"]{transform-box:fill-box;transform-origin:center bottom;animation:btp-motion-column .85s cubic-bezier(.2,.8,.2,1) .42s both}
 }
 @keyframes btp-motion-column{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* v2.1.1: measure the complete card, then contain it within the player. */
+.motion-head-actions{display:flex;gap:5px;align-items:center;flex:none}
+.motion-scroll{position:relative;overflow:hidden;min-height:0;touch-action:pan-y}
+.motion-scroll:not(.motion-reading) .motion-slide.slide{position:absolute;left:50%;top:50%;width:480px;max-width:none;min-height:800px;height:auto;max-height:none;transform:translate(-50%,-50%) scale(var(--motion-scale,.5));transform-origin:center center;padding:26px;gap:12px}
+.motion-scroll:not(.motion-reading) .motion-slide.slide h2{font-size:38px}
+.motion-scroll:not(.motion-reading) .motion-slide.slide .hero{font-size:76px}
+.motion-scroll:not(.motion-reading) .motion-slide.slide .hero.words{font-size:46px}
+.motion-scroll:not(.motion-reading) .motion-slide.slide .lede{font-size:18px}
+.motion-scroll:not(.motion-reading) .motion-slide.slide .story-body{flex-shrink:0}
+.motion-scroll:not(.motion-reading) .motion-slide.slide .cover-gallery figure{max-width:105px}
+.motion-scroll.motion-reading{overflow:auto}
+.motion-scroll.motion-reading .motion-slide.slide{width:100%;min-height:100%;transform:none;position:relative}
+.motion-video-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.motion-video-row button,.motion-video-row a{min-height:36px;padding:6px 11px;font-size:12px}
+.motion-video-row a{display:inline-flex;align-items:center;text-decoration:none;border:1px solid #dafa37;border-radius:10px;font-weight:700}
+#motionVideoProgress{width:100%;height:6px;accent-color:#dafa37}
+#motionVideoStatus{overflow-wrap:anywhere}
+@media(max-height:760px){.motion-shell{gap:5px;padding:7px 9px}.motion-controls{gap:4px}.motion-controls #motionHelp{display:none}.motion-head button,.motion-buttons button{min-height:40px}.motion-options select{min-height:32px;padding:5px}.motion-video-row button,.motion-video-row a{min-height:32px;padding:5px 9px}}
+@media(max-height:470px) and (orientation:landscape){.motion-shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:5px}.motion-head,.motion-segments{grid-column:1/-1}.motion-scroll{grid-column:1;grid-row:3}.motion-controls{grid-column:2;grid-row:3;align-content:start;overflow:auto}.motion-dialog{width:100%;height:100dvh;border:0;border-radius:0;margin:0;max-width:100%}}
