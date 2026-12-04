@@ -1,3 +1,13 @@
+# v2.0.3 — Reliability, Cover Intelligence & Experience
+
+- Simplified Quick Wrapped heading and expandable import help.
+- Results dashboard with actual highlights, PDF, card ZIP, summary sharing/download, Almanac, personalization and retry.
+- Cancellable Quick PDF and worker import, import timeout, page-by-page yielding and canvas release.
+- Optional Open Library title/author search fallback with normalized exact matching, volume and ISBN checks, ambiguity rejection, bounded paced requests and session-only cache.
+- No new metadata inferred for analytics. The search cover can be a different edition.
+- Preserves all prior importers, themes, analytics and 20-card cap.
+- Seven Node suites and injected Chromium local-mode PDF generation for Bookmory and fictional Goodreads/StoryGraph fixtures. Live network and native devices remain unverified.
+
 # v2.0 — Beyond Bookmory
 
 - Header-detected Goodreads and StoryGraph CSV adapters and source-aware import summary.

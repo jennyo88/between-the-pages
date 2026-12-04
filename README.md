@@ -1,4 +1,6 @@
-# Between the Pages — v2.0 · Beyond Bookmory
+# Between the Pages — v2.0.3 · Experience Edition
+
+Quick start: see [USER-GUIDE.md](USER-GUIDE.md) for the current workflow, permissions, limitations and testing status.
 
 Three library sources, one private reading story. Import a Bookmory backup or an original Goodreads/StoryGraph CSV using the same Quick Wrapped or Customize file picker. CSV headers identify the source automatically. One library at a time; no cross-platform merging. Quick Wrapped uses the latest dated reading year and available ISBNs for optional cover retrieval. Cards without evidence are skipped, up to 20 total. See [CSV-IMPORT.md](CSV-IMPORT.md) for precise source mappings, date handling, source-specific limitations and verification.
 

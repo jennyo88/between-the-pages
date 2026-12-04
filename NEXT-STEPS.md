@@ -1,10 +1,10 @@
-# Development direction after v2.0
+# Development direction after v2.0.3
 
-| Version | Focus |
-| --- | --- |
-| 2.0.1 | Real exported CSV fixture verification, broader date grammar, accessibility, Safari and PWA stabilization. |
-| 2.1 | E-reader companion: verify KOReader and Kobo reading database schemas, read-only local adapters. |
-| 2.2 | Unified library: user-reviewed, reversible duplicate suggestions, explicit account/library identities, reconciliation without silent merges. |
-| 2.3 | Portable literary archive: opt-in vault and restore, privacy controls and quota handling. |
+- Public beta: obtain real, volunteered or sanitized Goodreads/StoryGraph CSV exports; test actual Safari downloads, PWA cache updates, system sharing and real cover retrieval. Complete localization and accessibility checks.
+- 2.1 Motion Edition: accessible playback with pause, keyboard and reduced-motion controls, then evaluate video encoding support.
+- 2.2 Literary Achievements: transparent award criteria and verified source-specific analytics.
+- 2.3 E-reader Companion: validate Kobo and KOReader data schemas before adding read-only adapters.
+- 2.4 Unified Library: explicitly review and resolve potential duplicates; no silent merges.
+- 2.5 Literary Vault: portable, opt-in archive and restoration.
 
-Prioritize 2.0.1 before combining reading sources. Current CSV support is based on public schema conventions and fictional fixtures, not actual reader-account exports. Do not infer timers from completion dates or merge by title/ISBN alone. Keep the Wrapped cap of 20 and the automatic Quick Wrapped workflow.
+Metadata enrichment and a second online cover provider remain deferred. No remote metadata should change reading analytics without explicit review. Keep the 20-card cap and simple Quick Wrapped workflow.
