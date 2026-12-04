@@ -1,10 +1,10 @@
 // Between the Pages 2.0 — cache only the public application shell.
 // Bump RELEASE on every deployment that changes a cached file.
-const RELEASE = '2.0.3';
+const RELEASE = '2.1';
 const PREFIX = 'btp-shell:' + self.registration.scope + ':';
 const CACHE = PREFIX + RELEASE;
 const url = path => new URL(path,self.registration.scope).href;
-const SHELL = ['./index.html','./assets/styles.css','./assets/reading-model.js','./assets/core.js','./assets/csv-import.js','./assets/universal-analytics.js','./assets/app.js','./assets/refinement.js','./assets/cover-match.js','./assets/illustrated.js','./assets/insights.js','./assets/library.js','./assets/localization.js','./assets/quick.js','./assets/import-worker.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'].map(url);
+const SHELL = ['./index.html','./assets/styles.css','./assets/reading-model.js','./assets/core.js','./assets/csv-import.js','./assets/universal-analytics.js','./assets/app.js','./assets/refinement.js','./assets/cover-match.js','./assets/illustrated.js','./assets/insights.js','./assets/library.js','./assets/localization.js','./assets/quick.js','./assets/motion-model.js','./assets/motion.js','./assets/import-worker.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'].map(url);
 const INDEX = url('./index.html');
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})));})());

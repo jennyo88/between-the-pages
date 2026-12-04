@@ -82,3 +82,38 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 .quick-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.quick-highlights div{background:#ffffff0b;border:1px solid #ffffff24;border-radius:12px;padding:12px;display:grid;gap:4px}.quick-highlights strong{font-size:clamp(1.15rem,4vw,2rem);color:var(--lime)}.quick-highlights span{font-size:.85rem}.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.quick-entry .quick-actions button{width:100%;height:100%;justify-self:stretch;min-height:44px}.public-help{margin:16px 0;padding:14px;border:1px solid #ffffff26;border-radius:12px}.public-help a{color:var(--lime)}
 
 .quick-actions .quick-disclosure{grid-column:1/-1}
+
+/* Motion Edition: a separate, responsive, local-only story player. */
+.motion-dialog{padding:0;border:1px solid #504a5a;background:#191722;color:#f8f5ef;border-radius:18px;width:min(100% - 24px,560px);max-width:none;max-height:none;height:min(95vh,960px);height:min(95dvh,960px);overflow:hidden;box-shadow:0 24px 100px #0008}
+.motion-dialog::backdrop{background:#09080ee8}
+.motion-dialog:not([open]){display:none}
+.motion-shell{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;gap:10px;padding:12px}
+.motion-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.motion-head h2{font-size:16px;line-height:1.2;margin:0}.motion-count{font-size:12px;color:#c8c2d6;font-variant-numeric:tabular-nums}
+.motion-head button,.motion-buttons button{min-height:44px;padding:8px 11px;font-size:13px}
+.motion-segments{display:flex;gap:3px;height:4px;overflow:hidden}.motion-segments>span{display:block;flex:1;background:#554e65;border-radius:4px;overflow:hidden}.motion-segments i{display:block;width:100%;height:100%;background:#dafa37;transform:scaleX(0);transform-origin:left}.motion-segments .current{background:#8b829a}
+.motion-scroll{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:12px;scrollbar-width:thin;min-height:0;background:#211e29}
+.motion-slide.slide{min-height:100%;height:auto;aspect-ratio:auto;border-radius:12px;padding:clamp(18px,4vw,30px);gap:12px;justify-content:space-between;box-shadow:none}
+.motion-slide.slide .story-body{min-height:0}.motion-slide.slide .hero{font-size:clamp(44px,13vw,84px);margin:10px 0 6px}.motion-slide.slide .hero.words{font-size:clamp(30px,7vw,47px)}.motion-slide.slide h2{font-size:clamp(25px,6vw,39px)}.motion-slide.slide .lede{font-size:clamp(15px,3.8vw,18px)}
+.motion-slide.slide .story-graphic{max-height:300px;margin:10px auto}.motion-slide.slide .card-books .story-graphic{max-height:280px}.motion-slide.slide .cover-gallery{margin:9px 0}.motion-slide.slide .cover-gallery img{max-height:150px}.motion-slide.slide .cover-gallery.single img{max-height:195px}.motion-slide.slide .metrics{margin:8px 0;gap:7px}.motion-slide.slide .metrics>div{padding:7px 2px}
+.motion-controls{display:grid;gap:7px;padding-bottom:env(safe-area-inset-bottom,0px)}.motion-buttons{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px}.motion-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0, .65fr);gap:8px}.motion-options label{min-width:0}.motion-options select{min-width:0;width:100%;padding:7px;font-size:12px;min-height:36px}.motion-controls p{margin:0;font-size:11px;line-height:1.35}.motion-dialog :focus-visible{outline:3px solid #dafa37;outline-offset:2px}
+.motion-enter:not(.motion-still) .kicker,.motion-enter:not(.motion-still) h2{animation:btp-motion-in .42s ease-out both}
+.motion-enter:not(.motion-still) .hero{animation:btp-motion-hero .65s cubic-bezier(.2,.8,.2,1) .12s both}
+.motion-enter:not(.motion-still) .lede{animation:btp-motion-in .45s ease-out .25s both}
+.motion-enter:not(.motion-still) .story-graphic{animation:btp-motion-art .7s ease-out .35s both;transform-origin:center bottom}
+.motion-enter:not(.motion-still) .cover-gallery figure{animation:btp-motion-in .5s ease-out calc(.35s + var(--motion-order,0)*.08s) both}
+.motion-enter:not(.motion-still) .metrics>div{animation:btp-motion-in .45s ease-out calc(.55s + var(--motion-order,0)*.06s) both}
+.motion-enter:not(.motion-still) .bar{animation:btp-motion-bar .75s ease-out .55s both;transform-origin:left}
+@keyframes btp-motion-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes btp-motion-hero{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes btp-motion-art{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes btp-motion-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:600px){.motion-dialog{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;margin:0;max-width:100%}.motion-shell{padding:10px 10px max(8px,env(safe-area-inset-bottom));padding-top:max(10px,env(safe-area-inset-top));gap:8px}.motion-buttons button{padding:7px 4px}.motion-slide.slide .cover-gallery figure{max-width:80px}}
+@media(prefers-reduced-motion:reduce){.motion-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.motion-dialog{display:none!important}}
+/* Grow only actual quantitative marks, not the surrounding illustration. */
+@media(prefers-reduced-motion:no-preference){
+.motion-enter:not(.motion-still) :is(.card-oneDay,.card-awards,.card-dnf,.card-taste,.card-genreRatings,.card-ratingLengths,.card-ratingShift) .story-graphic rect[fill="var(--accent)"][opacity="1"]{transform-box:fill-box;transform-origin:left center;animation:btp-motion-bar .85s cubic-bezier(.2,.8,.2,1) .42s both}
+.motion-enter:not(.motion-still) .card-ratings .story-graphic rect[fill="var(--accent)"]{transform-box:fill-box;transform-origin:center bottom;animation:btp-motion-column .85s cubic-bezier(.2,.8,.2,1) .42s both}
+}
+@keyframes btp-motion-column{from{transform:scaleY(0)}to{transform:scaleY(1)}}

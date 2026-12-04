@@ -1,3 +1,12 @@
+# v2.1 — Motion Edition
+
+- Animated story player available from Quick Wrapped results and standard presentation.
+- Staggered headline, statistic, artwork and cover reveals; selected quantitative chart marks animate to their actual values.
+- 6/10/15-second playback, segmented progress, previous/next, jump, restart and replay.
+- Keyboard and touch navigation, native modal focus containment, reduced motion, explicit pause when reading or leaving the tab.
+- Reuses prepared artwork; no new cover lookups, uploads or storage. All static export formats unchanged.
+- Eight Node regression suites; isolated Chromium playback, PDF creation and mobile viewport checks. Native Safari, installed PWA and video encoding not verified.
+
 # v2.0.3 — Reliability, Cover Intelligence & Experience
 
 - Simplified Quick Wrapped heading and expandable import help.

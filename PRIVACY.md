@@ -1,6 +1,8 @@
-# Privacy — Between the Pages v2.0
+# Privacy — Between the Pages v2.1
 
 Between the Pages is a static, independent browser application. Bookmory backups and Goodreads/StoryGraph CSV exports are read and processed locally. CSV reviews/private notes are not imported. There is no application server, analytics tracker, user account or automatic upload. The public hosting provider may keep ordinary request logs. Your original backup is never edited. Reloading discards the imported database and session-specific heading text. The service worker caches only the public application shell.
+
+The animated player reuses current-session cards and prepared cover images. Opening or playing it does not make additional external cover requests, save reading data or transmit the report. Playback timing is session-only.
 
 ## Optional persistent storage
 

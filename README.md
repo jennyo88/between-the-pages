@@ -1,4 +1,6 @@
-# Between the Pages — v2.0.3 · Experience Edition
+# Between the Pages — v2.1 · Motion Edition
+
+**Animated Wrapped:** select Play my Wrapped after Quick Wrapped, or Play animated Wrapped from the standard presentation. The player uses your current cards, theme and prepared images, without generating new network requests. Playback defaults to 10 seconds per card; select 6 or 15 seconds, pause, navigate, restart, or close. Reduced-motion preferences disable transitions and start playback paused. All existing static exports are unchanged. Video export is not part of this release.
 
 Quick start: see [USER-GUIDE.md](USER-GUIDE.md) for the current workflow, permissions, limitations and testing status.
 
