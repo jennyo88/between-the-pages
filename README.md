@@ -1,4 +1,6 @@
-# Between the Pages — v2.1.6 · Meaningful Motion Edition
+# Between the Pages — v2.1.7 · Illustrated Library Edition
+
+**Illustrated Library:** Six illustrated art directions: Illustrated Pop, Midnight Storybook, Gilded Botanical, Illustrated Journal, Manga Ink and E-Ink Press. All retain stable theme IDs for saved designs. E-Ink Press intentionally overrides custom palette colors while selected and uses white paper, near-black ink, stronger chart labels and contrast-enhanced grayscale cover copies. Original prepared covers are unchanged. Choose standard EPUB for reflowable text or the illustrated Kobo EPUB for the fixed visual composition; physical Kindle and Kobo rendering are not verified. See [ILLUSTRATED-THEMES.md](ILLUSTRATED-THEMES.md).
 
 **Art Direction:** Six more distinct literary visual systems. Achievement medals and one book-count milestone track appear only on the finale; the analytical cards use their original data without quest overlays. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md) for transparent thresholds and theme migration.
 

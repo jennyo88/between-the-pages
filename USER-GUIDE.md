@@ -1,3 +1,7 @@
+## v2.1.7 theme selection
+
+Choose **E-Ink Press** for a white-background, monochrome edition on grayscale or color E-Ink screens. It temporarily overrides custom palette colors. Choose the standard EPUB for selectable, reflowable text (Kindle devices require a compatible conversion/import workflow); choose the illustrated Kobo EPUB for fixed card designs. PDF preserves the illustrated cards. No physical-device compatibility guarantee is made. The other five themes remain colorful illustrated compositions.
+
 # v2.1.6 — Meaningful Motion Edition
 
 Six curated themes are refined with theme-specific artwork and styling. All earned achievement medals and the book-count milestone track are shown only on the final card, including in Classic. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md). Next: real-device checks and source-specific achievement ideas.

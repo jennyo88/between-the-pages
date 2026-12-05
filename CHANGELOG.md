@@ -1,3 +1,10 @@
+# v2.1.7 — Illustrated Library Edition
+
+- Recurate six themes with illustrated book-cover art directions; retain stable theme identifiers and existing preferences.
+- New local illustration primitives for dimensional bound books, layered open pages, celestial clouds, botanical veins, ink accents, and compact illustrated motifs for selected analytic cards. Data charts and their semantic animations remain separate and accurate.
+- E-Ink Press uses a dedicated white/near-black palette, no page grain, stronger chart text, and cached contrast-enhanced grayscale cover derivatives. Original images stay unchanged. Cover conversion is also used in reflowable EPUB and HTML, posters and Classic galleries. Custom palette values are retained but not applied while E-Ink Press is selected.
+- All twelve existing Node suites pass. Isolated Chromium tests rendered 20 cards from the latest backup and the demo in all six themes at story and fixed e-reader proportions, checked representative animation frames, and verified monochrome pixels, including simulated color covers in standard and fixed-layout EPUBs. Physical devices, live site/PWA, and video encoding were not retested.
+
 # v2.1.6 — Meaningful Motion Edition
 
 - Animate Editorial chart geometry instead of cropping a finished chart: baseline-grown bars, radial hour rays, swept format and goal arcs, calendar cells, proportional pace tiles, book-height comparisons, DNF markers and TBR timelines.
