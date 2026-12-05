@@ -1,3 +1,11 @@
+# v2.1.5 — Art Direction Edition
+
+- Concentrate earned achievements and one next book milestone on the final card, including accessible and reflowable exports.
+- Remove milestone overlays and segmented ranking decoration from editorial analytics.
+- Refine the six retained theme identities, palettes, typography, illustrated books, clocks, botanical details, decorative framing, print grain and cover treatments.
+- Retain shared motion rendering and a shared achievement finale in Classic.
+- Preserve local-only processing, the 20-card limit, manual downloads and existing sources.
+
 # v2.1.4 — Literary Quest Edition
 
 - Consolidate the theme chooser to exactly six art directions: Arcade Wrapped, Midnight Quest, Gilded Library, Library Journal, Manga Quest, Monochrome Press. Existing saved themes and template theme IDs migrate to the nearest retained theme; custom palette settings remain intact. Retired visual designs are no longer selectable.

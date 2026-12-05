@@ -1,4 +1,4 @@
-# Literary Quest (v2.1.4)
+# Literary achievements finale (v2.1.5)
 
 All statistics refer to the selected edition. Achievements are editorial milestones, not judgments of quality or measures of mental ability. No points or leaderboard are assigned. For each family the highest reached threshold is displayed; the next threshold uses actual measured progress since the last threshold (zero before the first). At the highest defined threshold, the track is complete. Data missing from the source does not unlock achievements.
 
@@ -14,6 +14,6 @@ All statistics refer to the selected edition. Achievements are editorial milesto
 | Goal | Recorded annual target | Actual target, only awarded when met |
 
 ## Themes
-Arcade Wrapped (wrapped), Midnight Quest (midnight), Gilded Library (artdeco), Library Journal (scrapbook), Manga Quest (manga), Monochrome Press (press). Retired theme IDs migrate: academia→artdeco; journal/vintage→scrapbook; eink→press; modernist/riso→wrapped. Archived PDFs remain unchanged. Classic composition is still available, but the new visual milestones are designed for Editorial. Reflowable exports include the facts as text.
+Arcade Wrapped (wrapped), Midnight (midnight), Gilded Library (artdeco), Library Journal (scrapbook), Manga Editorial (manga), Monochrome Press (press). Retired theme IDs migrate: academia→artdeco; journal/vintage→scrapbook; eink→press; modernist/riso→wrapped. Archived PDFs remain unchanged. All earned achievement categories and the book-count milestone track appear only on the final card. Other milestone families remain calculated for determining earned medals, but do not render progress tracks on the analytical cards. Classic uses the shared Editorial finale. Reflowable exports include the facts as text.
 
 The application draws vector art and data locally. No external artwork is required beyond explicitly permitted book cover retrieval. Static PDFs do not animate. Video encoding depends on browser support. Spanish translations remain partial.

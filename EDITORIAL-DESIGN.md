@@ -1,3 +1,7 @@
+# Art Direction Edition (v2.1.5)
+
+Arcade Wrapped: bold neon typography and solid graphics; Midnight: indigo celestial illustration and moonlit serif; Gilded Library: jewel tones, gold borders and botanical/architectural ornament; Library Journal: parchment grain and botanical illustration; Manga Editorial: high-contrast panel framing and screentones; Monochrome Press: spare black ink with engraved-inspired detail. The existing chart data, theme IDs and custom palettes are retained. The finale alone contains medals and the book-count milestone track. Classic analytical layouts remain available, with the shared finale.
+
 # Editorial Design Edition
 
 The approved mockups are visual inspiration, not final raster templates. The shipped application draws editable, deterministic literary vector artwork using Canvas and the reader's actual statistics. This means the illustrations are simplified rather than the photorealistic/engraved artwork in the concept images. No mockup numbers or private data are bundled.

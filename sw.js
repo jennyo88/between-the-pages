@@ -1,6 +1,6 @@
 // Between the Pages 2.0 — cache only the public application shell.
 // Bump RELEASE on every deployment that changes a cached file.
-const RELEASE = '2.1.4';
+const RELEASE = '2.1.5';
 const PREFIX = 'btp-shell:' + self.registration.scope + ':';
 const CACHE = PREFIX + RELEASE;
 const url = path => new URL(path,self.registration.scope).href;

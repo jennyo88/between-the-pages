@@ -1,6 +1,6 @@
-# v2.1.4 — Literary Quest Edition
+# v2.1.5 — Art Direction Edition
 
-Six curated themes and evidence-based achievement tracks are available in Editorial. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md). Next: real-device checks and source-specific achievement ideas.
+Six curated themes are refined with theme-specific artwork and styling. All earned achievement medals and the book-count milestone track are shown only on the final card, including in Classic. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md). Next: real-device checks and source-specific achievement ideas.
 
 # v2.1.3 — Editorial Motion Edition implemented
 
