@@ -1,3 +1,7 @@
+# v2.1.6 — Meaningful Motion Edition
+
+Next recommended priority: real-device validation of playback, video encoders and audio compatibility (especially iPhone Safari), live cover retrieval, and physical Kobo export. Consider a richer hand-illustrated asset library after this verification. Keep six themes and gamification confined to the finale.
+
 # v2.1.5 — Art Direction Edition
 
 Six curated themes are refined with theme-specific artwork and styling. All earned achievement medals and the book-count milestone track are shown only on the final card, including in Classic. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md). Next: real-device checks and source-specific achievement ideas.

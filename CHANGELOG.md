@@ -1,3 +1,13 @@
+# v2.1.6 — Meaningful Motion Edition
+
+- Animate Editorial chart geometry instead of cropping a finished chart: baseline-grown bars, radial hour rays, swept format and goal arcs, calendar cells, proportional pace tiles, book-height comparisons, DNF markers and TBR timelines.
+- Count up supported numeric heroes; reveal ranked rows from lowest to highest, then the winner. Animate actual dated-completion skyline layers, sequential covers and the finale's earned medals and milestone fill. No extra achievement overlays on analytical cards.
+- Cinematic timing is the default (5–14 seconds per card); fixed 6/10/15-second options remain. Pause/resume and reduced motion remain available.
+- Playback & video options: compact 540×960, standard 720×1280, high 1080×1920; full report or a selected Highlight Reel of up to eight available cards. Highlight Reel numbering is independent of the complete report.
+- Optional original synthesized audio cues for playback and video separately, disabled by default. MP4 preferred when supported; WebM fallback. Browser codecs vary; no external audio assets or network requests.
+- Six themes, 20-card limit, manual downloads, local-first design, previous imports and Classic layout preserved. Editorial motion is shared with video; Classic retains its previous analytical-card animation behavior.
+- New pure chart geometry and timeline tests. Artwork remains original local vector artwork, including reusable book-stack, clock, bookplate and data-illustration recipes; a separate detailed raster illustration library is deferred.
+
 # v2.1.5 — Art Direction Edition
 
 - Concentrate earned achievements and one next book milestone on the final card, including accessible and reflowable exports.

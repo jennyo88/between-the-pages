@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('node:assert/strict'),D=require('../assets/data-motion.js'),V=require('../assets/motion-video.js');
+assert.equal(D.numberAt('223',.5),'112');assert.equal(D.numberAt('223/225',.5),'112/225');assert.equal(D.numberAt('3h 24m',.5),'1h 42m');assert.equal(D.numberAt('2026',1),'2026');
+const hist={ops:[{kind:'rect',x:10,y:100,w:20,h:100,fill:'a',opacity:1,r:4}]};const middle=D.animatePlan(hist,'ratings',.4).ops[0];assert.ok(middle.h>0&&middle.h<100);assert.equal(middle.y+middle.h,200);assert.equal(D.animatePlan(hist,'ratings',1),hist);
+const bar={ops:[{kind:'rect',x:20,y:30,w:120,h:20,fill:'a',opacity:.14},{kind:'rect',x:20,y:30,w:80,h:20,fill:'a',opacity:1}]};const fill=D.animatePlan(bar,'dnf',.4).ops;assert.equal(fill[0].w,120);assert.ok(fill[1].w>0&&fill[1].w<80);
+const c={id:'awards',hero:'223/225',items:[{l:'Goal progress',v:'99.1%'}]};const p=D.editorialPlan(c,{ops:[]});assert.ok(p.ops.some(o=>o.kind==='path'));assert.equal(p.used[0],0);const full=p.ops.find(o=>o.kind==='path'),part=D.animatePlan(p,'awards',.4).ops.find(o=>o.kind==='path');assert.ok(part.pts.length<full.pts.length);assert.deepEqual(part.pts[0],full.pts[0]);
+const tiles=D.editorialPlan({id:'oneDay',hero:'99',items:[{l:'Share of dated finishes',v:'44.4%'}]},{ops:[]});assert.equal(tiles.ops.filter(o=>o.motion?.type==='tile').length,45);assert.ok(D.animatePlan(tiles,'oneDay',.25).ops.length<tiles.ops.length);
+let ids=['intro','books','time','streak','authors','series','stars','awards','final'];assert.deepEqual(D.highlights(ids.map(id=>({id}))).map(i=>ids[i]),ids.filter(id=>id!=='series'));assert.equal(D.cinematic('final'),14000);assert.deepEqual(V.framePosition(5500,[5000,7000],2),{index:1,offset:500,done:false,progress:5500/12000});assert.equal(V.framePosition(12000,[5000,7000],2).done,true);
+console.log('Data-driven chart geometry, counters, cinematic timing and highlight selection passed');

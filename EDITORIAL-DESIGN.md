@@ -1,3 +1,7 @@
+# Meaningful Motion Edition (v2.1.6)
+
+See [MOTION-DESIGN.md](MOTION-DESIGN.md) for the current animation system, testing and limitations. The following records the earlier Art Direction Edition.
+
 # Art Direction Edition (v2.1.5)
 
 Arcade Wrapped: bold neon typography and solid graphics; Midnight: indigo celestial illustration and moonlit serif; Gilded Library: jewel tones, gold borders and botanical/architectural ornament; Library Journal: parchment grain and botanical illustration; Manga Editorial: high-contrast panel framing and screentones; Monochrome Press: spare black ink with engraved-inspired detail. The existing chart data, theme IDs and custom palettes are retained. The finale alone contains medals and the book-count milestone track. Classic analytical layouts remain available, with the shared finale.

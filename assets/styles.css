@@ -144,3 +144,5 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 
 /* Motion uses the same Editorial pixels; hidden source remains available to assistive technology. */
 .motion-slide .editorial-motion-source{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;animation:none!important}.editorial-motion-canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:inherit}
+
+.motion-export-options{font-size:12px;border:1px solid var(--line,#57535f);border-radius:8px;padding:5px 9px}.motion-export-options summary{cursor:pointer;font-weight:650}.motion-export-options[open] .motion-options{margin-top:8px}.motion-audio-options{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:6px}.motion-audio-options label{display:flex;align-items:center;gap:5px;font-size:12px}.motion-audio-options input{width:15px;height:15px;min-height:0;margin:0}.motion-audio-options span{line-height:1.2}
