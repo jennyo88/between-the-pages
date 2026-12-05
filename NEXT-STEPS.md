@@ -1,3 +1,7 @@
+# v2.1.4 — Literary Quest Edition
+
+Six curated themes and evidence-based achievement tracks are available in Editorial. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md). Next: real-device checks and source-specific achievement ideas.
+
 # v2.1.3 — Editorial Motion Edition implemented
 
 Next: validate on real iPhone, Kobo and actual CSV exports, then Literary Achievements.

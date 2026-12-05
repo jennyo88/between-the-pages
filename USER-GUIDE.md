@@ -1,3 +1,7 @@
+# v2.1.4 — Literary Quest Edition
+
+Six curated themes and evidence-based achievement tracks are available in Editorial. See [ACHIEVEMENTS.md](ACHIEVEMENTS.md). Next: real-device checks and source-specific achievement ideas.
+
 # v2.1.3 Editorial Motion update
 
 Quick Wrapped uses Editorial composition by default. For a customized report, open Design Studio and choose Editorial or Classic under Card composition. Theme, typography, spacing, cover settings and existing templates remain available. The visual card and transcript share the same reading records. Expand Read card text for selectable text; inside the fitted player use Read full size first. PDF and video are downloaded only after you select the download control.

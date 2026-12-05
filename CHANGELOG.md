@@ -1,3 +1,11 @@
+# v2.1.4 — Literary Quest Edition
+
+- Consolidate the theme chooser to exactly six art directions: Arcade Wrapped, Midnight Quest, Gilded Library, Library Journal, Manga Quest, Monochrome Press. Existing saved themes and template theme IDs migrate to the nearest retained theme; custom palette settings remain intact. Retired visual designs are no longer selectable.
+- Strengthen illustrated compositions with theme-specific ornaments, contrasting serif/sans typography, segmented or continuous charts, and different medal silhouettes. These are vector design treatments, not separate hand-painted artwork for every card.
+- Add milestone tracks for completed reads, recorded streaks, logged time, top-series finishes, five-star finishes, same-day finishes and long books. Progress is relative to the previous threshold, not total annual goal progress. The finale shows the highest unlocked badge in each eligible family; the annual goal badge is unlocked only when the recorded goal is met. No invented XP, comparative rankings or fabricated measurements.
+- Editorial motion and video use the same animated regions, including achievement reveals and milestone tracks. Classic retains the earlier visual composition. Editorial card transcripts and reflowable EPUB/HTML include the milestone and badge facts. The 20-card cap, manual downloads, three import sources and opt-in cover retrieval remain unchanged.
+- Tests: eleven Node suites passed; isolated Chromium imported the latest Bookmory backup and prepared a 20-card PDF; six themes × 20 cards × three proportions produced non-null Editorial renderings with simulated cover tiles. All 20 default-theme final animation frames matched their static renderer; fit, pause/resume, reduced motion and Classic switching passed; a three-card 360 × 640 MP4 was encoded. No live provider or native Safari/Kobo/PWA verification. Partial Spanish support. No personal records or preview images packaged.
+
 # v2.1.3 — Editorial Motion Edition
 
 - Restore independent content reveals to Editorial cards without changing the static compositions. Artwork and charts use directional reveals, and headlines, statistics, individual cover tiles, rankings and supporting metrics enter in a staggered sequence. The shared compositor reaches the exact original finished pixels within 2.3 seconds; the rest of each card is held for reading.
