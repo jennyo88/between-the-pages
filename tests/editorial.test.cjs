@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {family,serifThemes}=require('../assets/editorial.js');
+assert.equal(family('books'),'statement');
+assert.equal(family('time'),'illustration');
+assert.equal(family('intro'),'bookplate');
+assert.equal(family('final'),'bookplate');
+assert.equal(family('authors'),'ranking');
+assert.equal(family('stars'),'gallery');
+assert.equal(family('marathon'),'spotlight');
+assert.equal(family('ratings'),'chart');
+assert.ok(serifThemes.has('midnight'));
+assert.ok(!serifThemes.has('modernist'));
+console.log('Editorial composition family checks passed.');

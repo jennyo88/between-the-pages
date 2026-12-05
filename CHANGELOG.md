@@ -1,3 +1,12 @@
+# v2.1.2 — Editorial Design Edition
+
+- Editorial composition is the new Quick Wrapped default; Classic remains available in Design Studio → Card composition and is remembered with templates.
+- Six composition families: statement, illustration, ranking, spotlight, gallery and bookplate (with data-chart layouts). Larger type, theme-specific serif/sans display fonts, restrained borders and print texture, sculptural book stacks, illustrated clocks and bookplates.
+- The same local Canvas renderer generates editorial browser cards, animated player cards, story PNGs, PDF, illustrated Kobo EPUB and motion-video frames. Each output reflows at its native aspect ratio. The square summary, poster, reflowable EPUB and offline HTML retain their existing formats. Extreme text overflow falls back to Classic.
+- Text transcripts remain available for accessible reading; reduced-motion settings and fitted player are retained. Editorial playback uses a whole-plate reveal; Classic preserves the original element animations. Video still uses crossfades.
+- Manual PDF and video downloads remain unchanged. No private data, user cover images or online artwork bundled. PWA shell cache bumped to 2.1.2.
+- Verification: nine existing Node suites; isolated Chromium with the latest December 2 backup (223 finishes), all 20 cards across twelve themes and three aspect ratios, generated cover tiles, local-only Quick PDF, EPUB/Kobo EPUB, HTML, PNG, poster and square output, fit check at 390 × 844, Classic and Spanish UI switching. Native Safari, full video encoding in this release, live cover retrieval, PWA and physical Kobo remain unverified.
+
 # v2.1.1 — Motion & Download Update
 
 - Fit entire animated cards to the available player width and height; recalculate on layout, content and viewport changes. Add a full-size reading mode and landscape controls.

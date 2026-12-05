@@ -1,3 +1,7 @@
+# v2.1.2 — Editorial Design Edition implemented
+
+Next: validate on real iPhone, Kobo and actual CSV exports, then Literary Achievements.
+
 # Development direction after v2.1.1
 
 - Public beta: obtain real, volunteered or sanitized Goodreads/StoryGraph CSV exports; test actual Safari downloads, PWA cache updates, system sharing and real cover retrieval. Complete localization and accessibility checks.
