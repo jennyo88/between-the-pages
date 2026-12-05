@@ -1,4 +1,4 @@
-# v2.1.2 — Editorial Design Edition implemented
+# v2.1.3 — Editorial Motion Edition implemented
 
 Next: validate on real iPhone, Kobo and actual CSV exports, then Literary Achievements.
 

@@ -1,3 +1,10 @@
+# v2.1.3 — Editorial Motion Edition
+
+- Restore independent content reveals to Editorial cards without changing the static compositions. Artwork and charts use directional reveals, and headlines, statistics, individual cover tiles, rankings and supporting metrics enter in a staggered sequence. The shared compositor reaches the exact original finished pixels within 2.3 seconds; the rest of each card is held for reading.
+- Playback uses the same timeline for pause/resume; reduced motion and full-size reading show the complete plate. The fitted player and Classic composition are retained.
+- Editorial MP4/WebM video recording now uses the same region reveals plus transitions. Classic video remains crossfade-only. The video is still silent and manual-download only, as is PDF.
+- Verification: all ten Node suites; isolated Chromium with the latest Bookmory backup (223 completions), simulated cover tiles, all 20 cards with distinct early/middle/end frames and exact equality between the final frame and static renderer, 390 × 844 fit, pause/resume, reduced motion and Classic switching; a three-card accelerated MP4 recording at 360 × 640. Quick Wrapped PDF generation passed. Native Safari, full-duration mobile video, live cover providers and deployed PWA updates remain unverified. No private data included. Cache release bumped to 2.1.3.
+
 # v2.1.2 — Editorial Design Edition
 
 - Editorial composition is the new Quick Wrapped default; Classic remains available in Design Studio → Card composition and is remembered with templates.
